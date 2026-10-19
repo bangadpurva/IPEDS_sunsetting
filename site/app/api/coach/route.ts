@@ -1,6 +1,7 @@
 import { modelPrompt, normalizeCoachRequest, rulesResponse } from './coach';
 import { extractLearnerProfile, nextProfileQuestion } from './profile';
 import { verifyCoachAnswer } from './guardrail';
+import { checkCoachRateLimit } from './rate-limit';
 
 type ModelResponse={output_text?:unknown;output?:Array<{content?:Array<{type?:string;text?:string}>}>;message?:{content?:string}};
 function extractResponseText(data: ModelResponse): string {
@@ -33,6 +34,9 @@ async function askConfiguredModel(prompt: string): Promise<{ answer:string; mode
 }
 
 export async function POST(request: Request) {
+  const client = request.headers.get('cf-connecting-ip') || request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'anonymous';
+  const rate = checkCoachRateLimit(client);
+  if (!rate.allowed) return Response.json({error:'Please wait a moment before asking the Coach again.'},{status:429,headers:{'Retry-After':String(rate.retryAfter)}});
   try {
     const input = normalizeCoachRequest(await request.json());
     const fallback = rulesResponse(input);

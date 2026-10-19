@@ -14,6 +14,8 @@
 - A publishable Viascope web experience with explainable field, career, and institution views.
 - Side-by-side shortlists for up to three study routes and up to three institutions.
 - Explicit loading, partial-data, empty, and retry states in the explorer.
+- Evidence-grounded AI Coach with optional Hugging Face inference, deterministic fallback, profile extraction, output verification, and request throttling.
+- Public-launch metadata, security headers, privacy disclosures, and a classroom pilot experience for educators.
 
 ## Next product validation work
 
@@ -30,8 +32,8 @@ The next release criterion should be: a learner can enter interests, credential,
 
 ## Current validation baseline
 
-- Python advisor, coach, and external-data suite: 9 passing tests.
-- Website quality gates: ESLint and the production vinext build pass.
+- Python advisor, coach, data-refresh, and external-data suites are part of the release gate.
+- Website quality gates include frontend unit tests, Coach evaluations, ESLint, dependency audit, and the production Vinext build.
 - Institution comparison: selection is capped at three; selected state is exposed with `aria-pressed`; and Scorecard average net price, tuition, completion, and earnings are shown with explicit limitations.
 - College Scorecard cache: targeted by the 300 institutions in the comparison dataset, with 189 current institution matches and cost data on 259 of 300 displayed program records after the UNITID join.
 - Location logic: 4 passing frontend tests cover input parsing, real-world distance plausibility, lookup normalization, and invalid-input errors. A live ZIP lookup is also part of release validation.
@@ -49,10 +51,10 @@ The next release criterion should be: a learner can enter interests, credential,
 
 ## Needed product features
 
-- Bring the existing rules-first coach into the published Viascope experience.
 - Add anonymous usefulness feedback and funnel/outcome analytics.
 - Add direct official-school and financial-aid links with freshness checks.
 - Distinguish online, hybrid, and campus delivery where source data supports it.
 - Save, share, or export a comparison without requiring an account.
 - Add program-level outcomes where disclosure quality is sufficient.
 - Run learner/advisor usability, accessibility, security, and methodology reviews before public beta.
+- Replace the best-effort in-memory Coach throttle with a distributed platform rate limit when traffic spans multiple edge instances.

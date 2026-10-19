@@ -14,6 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://viascope-student-pathways.poorvabangad.chatgpt.site'),
   title: 'Viascope — See where your interests could take you',
   description: 'Explore degrees, careers, and colleges using transparent IPEDS and BLS evidence.',
   openGraph: {
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
     images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Viascope student decision workspace' }],
   },
   twitter: { card: 'summary_large_image', images: ['/og.png'] },
+  alternates: { canonical: '/' },
 };
 
 export default function RootLayout({
