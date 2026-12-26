@@ -10,3 +10,13 @@ data_cache/
 .coverage
 htmlcov/
 data_ipeds_bls/
+.venv/
+venv/
+node_modules
+.artifact_runtime/
+outputs/
+data_ipeds_bls_jhem/
+indian_express*.json
+*_outreach*.mjs
+build_journalist_research.mjs
+update_journalist_emails.mjs
