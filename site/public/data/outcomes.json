@@ -1,8 +1,7320 @@
 {
- "source": "College Scorecard, field-of-study data",
- "file": null,
- "built_at": null,
- "note": "Placeholder until app/build_outcomes.py is run.",
- "by_field": {},
- "by_school": {}
+ "source": "College Scorecard, field-of-study data (median earnings one year after completion; median debt at graduation)",
+ "file": "https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Field-of-Study_10152026.zip (Most-Recent-Cohorts-Field-of-Study.csv)",
+ "built_at": "2026-12-27T19:52:52Z",
+ "columns_used": {
+  "earnings": "EARN_MDN_1YR",
+  "weight": "EARN_COUNT_WNE_1YR",
+  "debt": "DEBT_ALL_STGP_EVAL_MDN"
+ },
+ "note": "Field figures are the median of program medians, weighted by graduates with earnings; programs with suppressed earnings are left out.",
+ "by_field": {
+  "1|Associate's degree": {
+   "median_earnings_1yr": 38472,
+   "median_debt": 18988,
+   "programs_reporting": 156
+  },
+  "1|Award < Bachelor's": {
+   "median_earnings_1yr": 30529,
+   "median_debt": 6964,
+   "programs_reporting": 81
+  },
+  "1|Bachelor's degree": {
+   "median_earnings_1yr": 43047,
+   "median_debt": 18869,
+   "programs_reporting": 363
+  },
+  "1|First professional degree": {
+   "median_earnings_1yr": 113834,
+   "median_debt": 185673,
+   "programs_reporting": 33
+  },
+  "1|Master's degree": {
+   "median_earnings_1yr": 60719,
+   "median_debt": 25879,
+   "programs_reporting": 34
+  },
+  "3|Associate's degree": {
+   "median_earnings_1yr": 34710,
+   "median_debt": 11000,
+   "programs_reporting": 7
+  },
+  "3|Award < Bachelor's": {
+   "median_earnings_1yr": 42269,
+   "median_debt": 16000,
+   "programs_reporting": 7
+  },
+  "3|Bachelor's degree": {
+   "median_earnings_1yr": 40695,
+   "median_debt": 19288,
+   "programs_reporting": 378
+  },
+  "3|Master's degree": {
+   "median_earnings_1yr": 63011,
+   "median_debt": 40863,
+   "programs_reporting": 81
+  },
+  "4|Associate's degree": {
+   "median_earnings_1yr": 46653,
+   "median_debt": 12000,
+   "programs_reporting": 4
+  },
+  "4|Bachelor's degree": {
+   "median_earnings_1yr": 55101,
+   "median_debt": 22000,
+   "programs_reporting": 158
+  },
+  "4|First professional degree": {
+   "median_earnings_1yr": 59404,
+   "median_debt": 77397,
+   "programs_reporting": 5
+  },
+  "4|Master's degree": {
+   "median_earnings_1yr": 65346,
+   "median_debt": 41942,
+   "programs_reporting": 129
+  },
+  "5|Award < Bachelor's": {
+   "median_earnings_1yr": 42440,
+   "median_debt": 18654,
+   "programs_reporting": 9
+  },
+  "5|Bachelor's degree": {
+   "median_earnings_1yr": 40510,
+   "median_debt": 16250,
+   "programs_reporting": 144
+  },
+  "5|Master's degree": {
+   "median_earnings_1yr": 58295,
+   "median_debt": 41523,
+   "programs_reporting": 10
+  },
+  "9|Associate's degree": {
+   "median_earnings_1yr": 30638,
+   "median_debt": 11000,
+   "programs_reporting": 19
+  },
+  "9|Award < Bachelor's": {
+   "median_earnings_1yr": 27538,
+   "median_debt": 9500,
+   "programs_reporting": 21
+  },
+  "9|Bachelor's degree": {
+   "median_earnings_1yr": 44167,
+   "median_debt": 19500,
+   "programs_reporting": 1115
+  },
+  "9|Master's degree": {
+   "median_earnings_1yr": 61586,
+   "median_debt": 33699,
+   "programs_reporting": 179
+  },
+  "10|Associate's degree": {
+   "median_earnings_1yr": 31684,
+   "median_debt": 20000,
+   "programs_reporting": 41
+  },
+  "10|Award < Bachelor's": {
+   "median_earnings_1yr": 30622,
+   "median_debt": 9500,
+   "programs_reporting": 11
+  },
+  "10|Bachelor's degree": {
+   "median_earnings_1yr": 30026,
+   "median_debt": 24091,
+   "programs_reporting": 84
+  },
+  "10|Master's degree": {
+   "median_earnings_1yr": 51760,
+   "median_debt": 64969,
+   "programs_reporting": 6
+  },
+  "11|Associate's degree": {
+   "median_earnings_1yr": 48195,
+   "median_debt": 20000,
+   "programs_reporting": 380
+  },
+  "11|Award < Bachelor's": {
+   "median_earnings_1yr": 43189,
+   "median_debt": 11584,
+   "programs_reporting": 160
+  },
+  "11|Bachelor's degree": {
+   "median_earnings_1yr": 68918,
+   "median_debt": 21916,
+   "programs_reporting": 1270
+  },
+  "11|Graduate/Professional certificate (other)": {
+   "median_earnings_1yr": 72866,
+   "median_debt": 30592,
+   "programs_reporting": 18
+  },
+  "11|Master's degree": {
+   "median_earnings_1yr": 98320,
+   "median_debt": 38666,
+   "programs_reporting": 390
+  },
+  "11|Postbaccalaureate certificate": {
+   "median_earnings_1yr": 109663,
+   "median_debt": null,
+   "programs_reporting": 3
+  },
+  "12|Associate's degree": {
+   "median_earnings_1yr": 36999,
+   "median_debt": 14000,
+   "programs_reporting": 129
+  },
+  "12|Award < Bachelor's": {
+   "median_earnings_1yr": 23940,
+   "median_debt": 7917,
+   "programs_reporting": 1282
+  },
+  "12|Bachelor's degree": {
+   "median_earnings_1yr": 45406,
+   "median_debt": 27000,
+   "programs_reporting": 15
+  },
+  "13|Associate's degree": {
+   "median_earnings_1yr": 32132,
+   "median_debt": 16500,
+   "programs_reporting": 119
+  },
+  "13|Award < Bachelor's": {
+   "median_earnings_1yr": 30737,
+   "median_debt": 13300,
+   "programs_reporting": 61
+  },
+  "13|Bachelor's degree": {
+   "median_earnings_1yr": 44694,
+   "median_debt": 20875,
+   "programs_reporting": 1379
+  },
+  "13|First professional degree": {
+   "median_earnings_1yr": 72046,
+   "median_debt": 34166,
+   "programs_reporting": 14
+  },
+  "13|Graduate/Professional certificate (other)": {
+   "median_earnings_1yr": 71709,
+   "median_debt": 24500,
+   "programs_reporting": 177
+  },
+  "13|Master's degree": {
+   "median_earnings_1yr": 59996,
+   "median_debt": 28751,
+   "programs_reporting": 2376
+  },
+  "13|Postbaccalaureate certificate": {
+   "median_earnings_1yr": 64395,
+   "median_debt": 19875,
+   "programs_reporting": 44
+  },
+  "14|Associate's degree": {
+   "median_earnings_1yr": 63976,
+   "median_debt": 22430,
+   "programs_reporting": 17
+  },
+  "14|Award < Bachelor's": {
+   "median_earnings_1yr": 41274,
+   "median_debt": 9500,
+   "programs_reporting": 14
+  },
+  "14|Bachelor's degree": {
+   "median_earnings_1yr": 76918,
+   "median_debt": 21000,
+   "programs_reporting": 1776
+  },
+  "14|Graduate/Professional certificate (other)": {
+   "median_earnings_1yr": 137384,
+   "median_debt": 20500,
+   "programs_reporting": 3
+  },
+  "14|Master's degree": {
+   "median_earnings_1yr": 103593,
+   "median_debt": 31538,
+   "programs_reporting": 488
+  },
+  "15|Associate's degree": {
+   "median_earnings_1yr": 61432,
+   "median_debt": 12792,
+   "programs_reporting": 228
+  },
+  "15|Award < Bachelor's": {
+   "median_earnings_1yr": 42907,
+   "median_debt": 11513,
+   "programs_reporting": 165
+  },
+  "15|Bachelor's degree": {
+   "median_earnings_1yr": 71604,
+   "median_debt": 22000,
+   "programs_reporting": 359
+  },
+  "15|Master's degree": {
+   "median_earnings_1yr": 97014,
+   "median_debt": 30750,
+   "programs_reporting": 88
+  },
+  "16|Associate's degree": {
+   "median_earnings_1yr": 37460,
+   "median_debt": 9250,
+   "programs_reporting": 4
+  },
+  "16|Award < Bachelor's": {
+   "median_earnings_1yr": 42528,
+   "median_debt": 19500,
+   "programs_reporting": 11
+  },
+  "16|Bachelor's degree": {
+   "median_earnings_1yr": 38545,
+   "median_debt": 18068,
+   "programs_reporting": 305
+  },
+  "16|Master's degree": {
+   "median_earnings_1yr": 57020,
+   "median_debt": 20500,
+   "programs_reporting": 14
+  },
+  "19|Associate's degree": {
+   "median_earnings_1yr": 30058,
+   "median_debt": 19500,
+   "programs_reporting": 58
+  },
+  "19|Award < Bachelor's": {
+   "median_earnings_1yr": 25950,
+   "median_debt": 7225,
+   "programs_reporting": 36
+  },
+  "19|Bachelor's degree": {
+   "median_earnings_1yr": 39329,
+   "median_debt": 20375,
+   "programs_reporting": 318
+  },
+  "19|Graduate/Professional certificate (other)": {
+   "median_earnings_1yr": 66086,
+   "median_debt": null,
+   "programs_reporting": 4
+  },
+  "19|Master's degree": {
+   "median_earnings_1yr": 54996,
+   "median_debt": 31480,
+   "programs_reporting": 68
+  },
+  "22|Associate's degree": {
+   "median_earnings_1yr": 40921,
+   "median_debt": 22150,
+   "programs_reporting": 89
+  },
+  "22|Award < Bachelor's": {
+   "median_earnings_1yr": 48852,
+   "median_debt": 9412,
+   "programs_reporting": 58
+  },
+  "22|Bachelor's degree": {
+   "median_earnings_1yr": 43706,
+   "median_debt": 20000,
+   "programs_reporting": 73
+  },
+  "22|First professional degree": {
+   "median_earnings_1yr": 80464,
+   "median_debt": 119941,
+   "programs_reporting": 188
+  },
+  "22|Graduate/Professional certificate (other)": {
+   "median_earnings_1yr": 81452,
+   "median_debt": 76132,
+   "programs_reporting": 15
+  },
+  "22|Master's degree": {
+   "median_earnings_1yr": 75904,
+   "median_debt": 49263,
+   "programs_reporting": 82
+  },
+  "22|Postbaccalaureate certificate": {
+   "median_earnings_1yr": 59773,
+   "median_debt": 13132,
+   "programs_reporting": 7
+  },
+  "23|Associate's degree": {
+   "median_earnings_1yr": 24511,
+   "median_debt": 24213,
+   "programs_reporting": 4
+  },
+  "23|Award < Bachelor's": {
+   "median_earnings_1yr": 28999,
+   "median_debt": 22000,
+   "programs_reporting": 18
+  },
+  "23|Bachelor's degree": {
+   "median_earnings_1yr": 36134,
+   "median_debt": 19500,
+   "programs_reporting": 608
+  },
+  "23|Master's degree": {
+   "median_earnings_1yr": 47672,
+   "median_debt": 38050,
+   "programs_reporting": 123
+  },
+  "24|Associate's degree": {
+   "median_earnings_1yr": 34782,
+   "median_debt": 9500,
+   "programs_reporting": 813
+  },
+  "24|Award < Bachelor's": {
+   "median_earnings_1yr": 35384,
+   "median_debt": 8000,
+   "programs_reporting": 71
+  },
+  "24|Bachelor's degree": {
+   "median_earnings_1yr": 43139,
+   "median_debt": 20500,
+   "programs_reporting": 424
+  },
+  "24|Graduate/Professional certificate (other)": {
+   "median_earnings_1yr": 83364,
+   "median_debt": 30750,
+   "programs_reporting": 4
+  },
+  "24|Master's degree": {
+   "median_earnings_1yr": 56574,
+   "median_debt": 37973,
+   "programs_reporting": 26
+  },
+  "25|Bachelor's degree": {
+   "median_earnings_1yr": 31834,
+   "median_debt": 21540,
+   "programs_reporting": 4
+  },
+  "25|Graduate/Professional certificate (other)": {
+   "median_earnings_1yr": 56097,
+   "median_debt": 28387,
+   "programs_reporting": 5
+  },
+  "25|Master's degree": {
+   "median_earnings_1yr": 48660,
+   "median_debt": 33454,
+   "programs_reporting": 57
+  },
+  "26|Associate's degree": {
+   "median_earnings_1yr": 33353,
+   "median_debt": 10500,
+   "programs_reporting": 27
+  },
+  "26|Bachelor's degree": {
+   "median_earnings_1yr": 37729,
+   "median_debt": 19500,
+   "programs_reporting": 1436
+  },
+  "26|First professional degree": {
+   "median_earnings_1yr": 61692,
+   "median_debt": 41000,
+   "programs_reporting": 4
+  },
+  "26|Graduate/Professional certificate (other)": {
+   "median_earnings_1yr": 57374,
+   "median_debt": 36920,
+   "programs_reporting": 6
+  },
+  "26|Master's degree": {
+   "median_earnings_1yr": 54966,
+   "median_debt": 41000,
+   "programs_reporting": 226
+  },
+  "27|Bachelor's degree": {
+   "median_earnings_1yr": 59853,
+   "median_debt": 17763,
+   "programs_reporting": 359
+  },
+  "27|Master's degree": {
+   "median_earnings_1yr": 94693,
+   "median_debt": 35625,
+   "programs_reporting": 81
+  },
+  "29|Associate's degree": {
+   "median_earnings_1yr": 48393,
+   "median_debt": null,
+   "programs_reporting": 4
+  },
+  "29|Bachelor's degree": {
+   "median_earnings_1yr": 69875,
+   "median_debt": 18797,
+   "programs_reporting": 12
+  },
+  "29|Master's degree": {
+   "median_earnings_1yr": 94080,
+   "median_debt": 29995,
+   "programs_reporting": 9
+  },
+  "30|Associate's degree": {
+   "median_earnings_1yr": 35376,
+   "median_debt": 9500,
+   "programs_reporting": 76
+  },
+  "30|Award < Bachelor's": {
+   "median_earnings_1yr": 46235,
+   "median_debt": 19750,
+   "programs_reporting": 24
+  },
+  "30|Bachelor's degree": {
+   "median_earnings_1yr": 44956,
+   "median_debt": 19479,
+   "programs_reporting": 565
+  },
+  "30|First professional degree": {
+   "median_earnings_1yr": 74291,
+   "median_debt": 116156,
+   "programs_reporting": 3
+  },
+  "30|Graduate/Professional certificate (other)": {
+   "median_earnings_1yr": 69077,
+   "median_debt": 41000,
+   "programs_reporting": 6
+  },
+  "30|Master's degree": {
+   "median_earnings_1yr": 67793,
+   "median_debt": 41000,
+   "programs_reporting": 178
+  },
+  "30|Postbaccalaureate certificate": {
+   "median_earnings_1yr": 65816,
+   "median_debt": 15411,
+   "programs_reporting": 4
+  },
+  "31|Associate's degree": {
+   "median_earnings_1yr": 36002,
+   "median_debt": 19721,
+   "programs_reporting": 12
+  },
+  "31|Award < Bachelor's": {
+   "median_earnings_1yr": 27894,
+   "median_debt": 6333,
+   "programs_reporting": 10
+  },
+  "31|Bachelor's degree": {
+   "median_earnings_1yr": 38326,
+   "median_debt": 20500,
+   "programs_reporting": 634
+  },
+  "31|Master's degree": {
+   "median_earnings_1yr": 51653,
+   "median_debt": 30000,
+   "programs_reporting": 203
+  },
+  "32|Award < Bachelor's": {
+   "median_earnings_1yr": 21065,
+   "median_debt": null,
+   "programs_reporting": 3
+  },
+  "38|Associate's degree": {
+   "median_earnings_1yr": 55330,
+   "median_debt": 18425,
+   "programs_reporting": 4
+  },
+  "38|Bachelor's degree": {
+   "median_earnings_1yr": 36298,
+   "median_debt": 19000,
+   "programs_reporting": 126
+  },
+  "38|Master's degree": {
+   "median_earnings_1yr": 55267,
+   "median_debt": 24078,
+   "programs_reporting": 10
+  },
+  "39|Associate's degree": {
+   "median_earnings_1yr": 33815,
+   "median_debt": 19562,
+   "programs_reporting": 9
+  },
+  "39|Bachelor's degree": {
+   "median_earnings_1yr": 37894,
+   "median_debt": 23059,
+   "programs_reporting": 89
+  },
+  "39|First professional degree": {
+   "median_earnings_1yr": 57979,
+   "median_debt": 54750,
+   "programs_reporting": 8
+  },
+  "39|Master's degree": {
+   "median_earnings_1yr": 55182,
+   "median_debt": 34750,
+   "programs_reporting": 125
+  },
+  "40|Associate's degree": {
+   "median_earnings_1yr": 41494,
+   "median_debt": 8382,
+   "programs_reporting": 8
+  },
+  "40|Award < Bachelor's": {
+   "median_earnings_1yr": 53216,
+   "median_debt": null,
+   "programs_reporting": 5
+  },
+  "40|Bachelor's degree": {
+   "median_earnings_1yr": 48259,
+   "median_debt": 19500,
+   "programs_reporting": 388
+  },
+  "40|Master's degree": {
+   "median_earnings_1yr": 74677,
+   "median_debt": 29800,
+   "programs_reporting": 28
+  },
+  "41|Associate's degree": {
+   "median_earnings_1yr": 56428,
+   "median_debt": 6750,
+   "programs_reporting": 22
+  },
+  "41|Award < Bachelor's": {
+   "median_earnings_1yr": 53457,
+   "median_debt": 9500,
+   "programs_reporting": 9
+  },
+  "41|Bachelor's degree": {
+   "median_earnings_1yr": 66256,
+   "median_debt": 20000,
+   "programs_reporting": 10
+  },
+  "42|Associate's degree": {
+   "median_earnings_1yr": 31134,
+   "median_debt": 10141,
+   "programs_reporting": 48
+  },
+  "42|Award < Bachelor's": {
+   "median_earnings_1yr": 37239,
+   "median_debt": 18200,
+   "programs_reporting": 5
+  },
+  "42|Bachelor's degree": {
+   "median_earnings_1yr": 37593,
+   "median_debt": 19500,
+   "programs_reporting": 1151
+  },
+  "42|First professional degree": {
+   "median_earnings_1yr": 63492,
+   "median_debt": 66135,
+   "programs_reporting": 3
+  },
+  "42|Graduate/Professional certificate (other)": {
+   "median_earnings_1yr": 62589,
+   "median_debt": 37815,
+   "programs_reporting": 25
+  },
+  "42|Master's degree": {
+   "median_earnings_1yr": 56717,
+   "median_debt": 47234,
+   "programs_reporting": 430
+  },
+  "43|Associate's degree": {
+   "median_earnings_1yr": 39832,
+   "median_debt": 19351,
+   "programs_reporting": 304
+  },
+  "43|Award < Bachelor's": {
+   "median_earnings_1yr": 52616,
+   "median_debt": 9500,
+   "programs_reporting": 203
+  },
+  "43|Bachelor's degree": {
+   "median_earnings_1yr": 43393,
+   "median_debt": 22750,
+   "programs_reporting": 800
+  },
+  "43|Master's degree": {
+   "median_earnings_1yr": 62323,
+   "median_debt": 35354,
+   "programs_reporting": 224
+  },
+  "43|Postbaccalaureate certificate": {
+   "median_earnings_1yr": 58269,
+   "median_debt": null,
+   "programs_reporting": 4
+  },
+  "44|Associate's degree": {
+   "median_earnings_1yr": 29435,
+   "median_debt": 20872,
+   "programs_reporting": 57
+  },
+  "44|Award < Bachelor's": {
+   "median_earnings_1yr": 32242,
+   "median_debt": 12635,
+   "programs_reporting": 10
+  },
+  "44|Bachelor's degree": {
+   "median_earnings_1yr": 42826,
+   "median_debt": 21128,
+   "programs_reporting": 505
+  },
+  "44|First professional degree": {
+   "median_earnings_1yr": 62805,
+   "median_debt": 46000,
+   "programs_reporting": 6
+  },
+  "44|Graduate/Professional certificate (other)": {
+   "median_earnings_1yr": 54704,
+   "median_debt": 35913,
+   "programs_reporting": 11
+  },
+  "44|Master's degree": {
+   "median_earnings_1yr": 59432,
+   "median_debt": 41000,
+   "programs_reporting": 641
+  },
+  "44|Postbaccalaureate certificate": {
+   "median_earnings_1yr": 88998,
+   "median_debt": 24250,
+   "programs_reporting": 3
+  },
+  "45|Associate's degree": {
+   "median_earnings_1yr": 34403,
+   "median_debt": 10500,
+   "programs_reporting": 27
+  },
+  "45|Award < Bachelor's": {
+   "median_earnings_1yr": 49147,
+   "median_debt": 17500,
+   "programs_reporting": 23
+  },
+  "45|Bachelor's degree": {
+   "median_earnings_1yr": 44152,
+   "median_debt": 18500,
+   "programs_reporting": 1864
+  },
+  "45|Graduate/Professional certificate (other)": {
+   "median_earnings_1yr": 72514,
+   "median_debt": 20500,
+   "programs_reporting": 7
+  },
+  "45|Master's degree": {
+   "median_earnings_1yr": 73196,
+   "median_debt": 44216,
+   "programs_reporting": 178
+  },
+  "46|Associate's degree": {
+   "median_earnings_1yr": 49417,
+   "median_debt": 14760,
+   "programs_reporting": 97
+  },
+  "46|Award < Bachelor's": {
+   "median_earnings_1yr": 43044,
+   "median_debt": 9500,
+   "programs_reporting": 267
+  },
+  "46|Bachelor's degree": {
+   "median_earnings_1yr": 74627,
+   "median_debt": 17750,
+   "programs_reporting": 7
+  },
+  "47|Associate's degree": {
+   "median_earnings_1yr": 47922,
+   "median_debt": 14253,
+   "programs_reporting": 254
+  },
+  "47|Award < Bachelor's": {
+   "median_earnings_1yr": 41342,
+   "median_debt": 12414,
+   "programs_reporting": 577
+  },
+  "47|Bachelor's degree": {
+   "median_earnings_1yr": 77491,
+   "median_debt": 21986,
+   "programs_reporting": 3
+  },
+  "48|Associate's degree": {
+   "median_earnings_1yr": 49355,
+   "median_debt": 12000,
+   "programs_reporting": 55
+  },
+  "48|Award < Bachelor's": {
+   "median_earnings_1yr": 40502,
+   "median_debt": 9499,
+   "programs_reporting": 320
+  },
+  "49|Associate's degree": {
+   "median_earnings_1yr": 70512,
+   "median_debt": 18687,
+   "programs_reporting": 9
+  },
+  "49|Award < Bachelor's": {
+   "median_earnings_1yr": 48327,
+   "median_debt": 9500,
+   "programs_reporting": 121
+  },
+  "49|Bachelor's degree": {
+   "median_earnings_1yr": 64220,
+   "median_debt": 20500,
+   "programs_reporting": 76
+  },
+  "49|Master's degree": {
+   "median_earnings_1yr": 102493,
+   "median_debt": 30750,
+   "programs_reporting": 9
+  },
+  "50|Associate's degree": {
+   "median_earnings_1yr": 29454,
+   "median_debt": 14250,
+   "programs_reporting": 137
+  },
+  "50|Award < Bachelor's": {
+   "median_earnings_1yr": 30056,
+   "median_debt": 11000,
+   "programs_reporting": 47
+  },
+  "50|Bachelor's degree": {
+   "median_earnings_1yr": 32957,
+   "median_debt": 21602,
+   "programs_reporting": 1561
+  },
+  "50|Master's degree": {
+   "median_earnings_1yr": 41500,
+   "median_debt": 41000,
+   "programs_reporting": 224
+  },
+  "51|Associate's degree": {
+   "median_earnings_1yr": 69236,
+   "median_debt": 21753,
+   "programs_reporting": 2785
+  },
+  "51|Award < Bachelor's": {
+   "median_earnings_1yr": 30958,
+   "median_debt": 9500,
+   "programs_reporting": 2844
+  },
+  "51|Bachelor's degree": {
+   "median_earnings_1yr": 86303,
+   "median_debt": 21656,
+   "programs_reporting": 2478
+  },
+  "51|First professional degree": {
+   "median_earnings_1yr": 69542,
+   "median_debt": 196806,
+   "programs_reporting": 479
+  },
+  "51|Graduate/Professional certificate (other)": {
+   "median_earnings_1yr": 108337,
+   "median_debt": 54666,
+   "programs_reporting": 144
+  },
+  "51|Master's degree": {
+   "median_earnings_1yr": 99524,
+   "median_debt": 51250,
+   "programs_reporting": 2219
+  },
+  "51|Postbaccalaureate certificate": {
+   "median_earnings_1yr": 75888,
+   "median_debt": 12928,
+   "programs_reporting": 30
+  },
+  "52|Associate's degree": {
+   "median_earnings_1yr": 41070,
+   "median_debt": 17800,
+   "programs_reporting": 873
+  },
+  "52|Award < Bachelor's": {
+   "median_earnings_1yr": 32222,
+   "median_debt": 9500,
+   "programs_reporting": 393
+  },
+  "52|Bachelor's degree": {
+   "median_earnings_1yr": 56335,
+   "median_debt": 21875,
+   "programs_reporting": 4187
+  },
+  "52|First professional degree": {
+   "median_earnings_1yr": 137699,
+   "median_debt": 51255,
+   "programs_reporting": 11
+  },
+  "52|Graduate/Professional certificate (other)": {
+   "median_earnings_1yr": 71469,
+   "median_debt": 37845,
+   "programs_reporting": 111
+  },
+  "52|Master's degree": {
+   "median_earnings_1yr": 77658,
+   "median_debt": 41000,
+   "programs_reporting": 1981
+  },
+  "52|Postbaccalaureate certificate": {
+   "median_earnings_1yr": 95065,
+   "median_debt": 24000,
+   "programs_reporting": 18
+  },
+  "54|Bachelor's degree": {
+   "median_earnings_1yr": 38779,
+   "median_debt": 19500,
+   "programs_reporting": 393
+  },
+  "54|Master's degree": {
+   "median_earnings_1yr": 52931,
+   "median_debt": 32500,
+   "programs_reporting": 34
+  }
+ },
+ "by_school": {
+  "101514|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 37620,
+    "median_debt": 9943
+   }
+  ],
+  "104151|11": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 74747,
+    "median_debt": 18750
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 85706,
+    "median_debt": 18250
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 118338,
+    "median_debt": 21922
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 50992,
+    "median_debt": 14500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 70891,
+    "median_debt": 28292
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 88194,
+    "median_debt": 26494
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 67762,
+    "median_debt": 18109
+   }
+  ],
+  "104151|51": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 43904,
+    "median_debt": 21279
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 38554,
+    "median_debt": 21987
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 67534,
+    "median_debt": 56309
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 49228,
+    "median_debt": 26113
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 86793,
+    "median_debt": 32713
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 35816,
+    "median_debt": 15521
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 41642,
+    "median_debt": 20750
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 33921,
+    "median_debt": 15000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 49069,
+    "median_debt": 23000
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 70384,
+    "median_debt": 35018
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 41015,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 44627,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 81261,
+    "median_debt": 18167
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 83048,
+    "median_debt": 53356
+   }
+  ],
+  "104708|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 37515,
+    "median_debt": 7000
+   }
+  ],
+  "104717|13": [
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 70860,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 82759,
+    "median_debt": 18543
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 67722,
+    "median_debt": 29870
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 67239,
+    "median_debt": 20350
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 48161,
+    "median_debt": 40128
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 56779,
+    "median_debt": 33272
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 61774,
+    "median_debt": 50551
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 44218,
+    "median_debt": 32898
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 52786,
+    "median_debt": 34674
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 47057,
+    "median_debt": 23337
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 58991,
+    "median_debt": 21668
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 63398,
+    "median_debt": 19630
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 58238,
+    "median_debt": 48282
+   }
+  ],
+  "104717|44": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 40620,
+    "median_debt": 25000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 41957,
+    "median_debt": 35500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 62547,
+    "median_debt": 38961
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 41663,
+    "median_debt": 30229
+   }
+  ],
+  "104717|51": [
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 44550,
+    "median_debt": 42222
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 49215,
+    "median_debt": 31504
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 71628,
+    "median_debt": 48530
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 51814,
+    "median_debt": 27000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 62035,
+    "median_debt": 21875
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 40244,
+    "median_debt": 31000
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 54352,
+    "median_debt": 45436
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 56438,
+    "median_debt": 56000
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 64159,
+    "median_debt": 43200
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 100698,
+    "median_debt": 15750
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 115281,
+    "median_debt": 38753
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 131253,
+    "median_debt": 41000
+   }
+  ],
+  "104717|52": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 56415,
+    "median_debt": 23423
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 78373,
+    "median_debt": 41000
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 71486,
+    "median_debt": 53382
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 59032,
+    "median_debt": 25488
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 74228,
+    "median_debt": 31885
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 39532,
+    "median_debt": 21227
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 60514,
+    "median_debt": 22000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 45371,
+    "median_debt": 22669
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 65856,
+    "median_debt": 25000
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 85428,
+    "median_debt": 33004
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 47567,
+    "median_debt": 21000
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 47309,
+    "median_debt": null
+   }
+  ],
+  "105154|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 41618,
+    "median_debt": 5875
+   }
+  ],
+  "105215|47": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 40853,
+    "median_debt": 11996
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 46617,
+    "median_debt": 15553
+   }
+  ],
+  "105330|11": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 70297,
+    "median_debt": 21671
+   }
+  ],
+  "105668|43": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 62457,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 83948,
+    "median_debt": null
+   }
+  ],
+  "105668|52": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 60382,
+    "median_debt": null
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 43555,
+    "median_debt": 4625
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 66030,
+    "median_debt": null
+   }
+  ],
+  "106458|13": [
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 51301,
+    "median_debt": 20811
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 57534,
+    "median_debt": 20270
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 64317,
+    "median_debt": 23752
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 50199,
+    "median_debt": 23258
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 52976,
+    "median_debt": 28942
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 41718,
+    "median_debt": 21000
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 47441,
+    "median_debt": 30703
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 47068,
+    "median_debt": 20500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 50678,
+    "median_debt": 14135
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 66358,
+    "median_debt": 22650
+   }
+  ],
+  "110635|11": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 95731,
+    "median_debt": 12538
+   },
+   {
+    "credential": "First professional degree",
+    "median_earnings_1yr": 174454,
+    "median_debt": 58750
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 161143,
+    "median_debt": 13289
+   }
+  ],
+  "111887|52": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 46963,
+    "median_debt": null
+   }
+  ],
+  "111939|24": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 33248,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 35206,
+    "median_debt": null
+   }
+  ],
+  "112385|52": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 63053,
+    "median_debt": null
+   }
+  ],
+  "114789|24": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 42974,
+    "median_debt": null
+   }
+  ],
+  "115126|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 29429,
+    "median_debt": null
+   }
+  ],
+  "119216|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 34388,
+    "median_debt": null
+   }
+  ],
+  "121044|51": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 100888,
+    "median_debt": null
+   }
+  ],
+  "121150|42": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 43066,
+    "median_debt": 21500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 55454,
+    "median_debt": 98073
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 59144,
+    "median_debt": 119797
+   }
+  ],
+  "121901|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 32147,
+    "median_debt": 6750
+   }
+  ],
+  "122205|24": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 43636,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 46324,
+    "median_debt": 5500
+   }
+  ],
+  "122597|52": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 53836,
+    "median_debt": 16624
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 100581,
+    "median_debt": 41300
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 80039,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 52160,
+    "median_debt": null
+   }
+  ],
+  "122685|51": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 31959,
+    "median_debt": 9500
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 75764,
+    "median_debt": 20000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 80241,
+    "median_debt": 15884
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 31891,
+    "median_debt": 9500
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 35778,
+    "median_debt": 17164
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 52895,
+    "median_debt": 31403
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 31671,
+    "median_debt": 10304
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 31896,
+    "median_debt": 15911
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 70320,
+    "median_debt": 25466
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 107433,
+    "median_debt": 16281
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 103283,
+    "median_debt": 20000
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 56484,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 57680,
+    "median_debt": 21000
+   }
+  ],
+  "123961|44": [
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 88610,
+    "median_debt": 83346
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 65676,
+    "median_debt": 16500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 75415,
+    "median_debt": 43913
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 86486,
+    "median_debt": 90334
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 68115,
+    "median_debt": 114877
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 149427,
+    "median_debt": null
+   }
+  ],
+  "125231|13": [
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 61779,
+    "median_debt": 20500
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 71612,
+    "median_debt": 61500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 82716,
+    "median_debt": 34333
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 55577,
+    "median_debt": 37259
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 59523,
+    "median_debt": 67888
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 43204,
+    "median_debt": 29511
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 54422,
+    "median_debt": 41000
+   }
+  ],
+  "125231|51": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 52124,
+    "median_debt": 27168
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 63556,
+    "median_debt": 32417
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 70307,
+    "median_debt": 41000
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 53607,
+    "median_debt": 75167
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 64877,
+    "median_debt": 31167
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 62309,
+    "median_debt": 68575
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 93886,
+    "median_debt": 13373
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 115362,
+    "median_debt": 60965
+   }
+  ],
+  "125231|52": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 59909,
+    "median_debt": 32500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 77174,
+    "median_debt": 41000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 55117,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 72622,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 68471,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 59742,
+    "median_debt": 39710
+   }
+  ],
+  "125499|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 31714,
+    "median_debt": null
+   }
+  ],
+  "126827|52": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 37050,
+    "median_debt": 41650
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 34632,
+    "median_debt": 21354
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 56241,
+    "median_debt": 34769
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 71365,
+    "median_debt": 38010
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 36971,
+    "median_debt": 19019
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 47596,
+    "median_debt": 35368
+   }
+  ],
+  "129367|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 35260,
+    "median_debt": 5250
+   }
+  ],
+  "129367|51": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 71011,
+    "median_debt": 11975
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 50053,
+    "median_debt": null
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 37536,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 48398,
+    "median_debt": null
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 79624,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 75339,
+    "median_debt": 9167
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 40585,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 83768,
+    "median_debt": 9225
+   }
+  ],
+  "131469|51": [
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 67635,
+    "median_debt": 57400
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 96846,
+    "median_debt": 66000
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 117757,
+    "median_debt": 148470
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 44406,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 75868,
+    "median_debt": null
+   },
+   {
+    "credential": "Postbaccalaureate certificate",
+    "median_earnings_1yr": 75888,
+    "median_debt": 23448
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 91734,
+    "median_debt": 57614
+   },
+   {
+    "credential": "Postbaccalaureate certificate",
+    "median_earnings_1yr": 25518,
+    "median_debt": 20000
+   },
+   {
+    "credential": "First professional degree",
+    "median_earnings_1yr": 68287,
+    "median_debt": 215211
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 58765,
+    "median_debt": 80698
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 55305,
+    "median_debt": 19500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 73616,
+    "median_debt": 77537
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 59698,
+    "median_debt": 88009
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 91990,
+    "median_debt": 18750
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 113282,
+    "median_debt": 51250
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 130784,
+    "median_debt": null
+   }
+  ],
+  "132693|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 32133,
+    "median_debt": 9070
+   }
+  ],
+  "132709|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 33305,
+    "median_debt": 6500
+   }
+  ],
+  "132709|52": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 46040,
+    "median_debt": 13375
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 49091,
+    "median_debt": 14500
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 46145,
+    "median_debt": null
+   }
+  ],
+  "132903|13": [
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 57357,
+    "median_debt": 28670
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 73859,
+    "median_debt": 35760
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 49435,
+    "median_debt": 18040
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 61495,
+    "median_debt": 28427
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 44548,
+    "median_debt": 49595
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 50666,
+    "median_debt": 18794
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 59996,
+    "median_debt": 26434
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 40731,
+    "median_debt": 18398
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 55968,
+    "median_debt": 28717
+   }
+  ],
+  "132903|52": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 52804,
+    "median_debt": 17750
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 89419,
+    "median_debt": 39348
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 45364,
+    "median_debt": 17725
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 70504,
+    "median_debt": 40302
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 65825,
+    "median_debt": 14000
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 75953,
+    "median_debt": 17800
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 58567,
+    "median_debt": 20570
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 62565,
+    "median_debt": 13353
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 44282,
+    "median_debt": 17924
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 59589,
+    "median_debt": 37275
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 68115,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 52801,
+    "median_debt": 16000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 55493,
+    "median_debt": 25125
+   }
+  ],
+  "133508|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 33597,
+    "median_debt": 5750
+   }
+  ],
+  "133702|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 36395,
+    "median_debt": 10500
+   }
+  ],
+  "133702|52": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 42657,
+    "median_debt": 13361
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 54192,
+    "median_debt": 22763
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 54875,
+    "median_debt": 16937
+   }
+  ],
+  "134495|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 35779,
+    "median_debt": 9750
+   }
+  ],
+  "134495|51": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 39975,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 72315,
+    "median_debt": null
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 39943,
+    "median_debt": null
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 56307,
+    "median_debt": 8750
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 52343,
+    "median_debt": 7106
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 69990,
+    "median_debt": 13750
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 76329,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 59146,
+    "median_debt": 12739
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 70391,
+    "median_debt": 15750
+   }
+  ],
+  "134608|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 30301,
+    "median_debt": 5750
+   }
+  ],
+  "135081|51": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 47158,
+    "median_debt": 39705
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 33893,
+    "median_debt": 23938
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 34902,
+    "median_debt": 21219
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 56171,
+    "median_debt": 26500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 75569,
+    "median_debt": 33095
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 107503,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 50925,
+    "median_debt": 21000
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 44841,
+    "median_debt": 86964
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 38036,
+    "median_debt": 29500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 46083,
+    "median_debt": 49838
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 60992,
+    "median_debt": 41000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 47992,
+    "median_debt": 35500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 51608,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 73998,
+    "median_debt": 28461
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 79869,
+    "median_debt": 25000
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 124687,
+    "median_debt": 61500
+   }
+  ],
+  "135717|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 32948,
+    "median_debt": 7500
+   }
+  ],
+  "135717|52": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 40337,
+    "median_debt": 9500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 51415,
+    "median_debt": 12500
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 47436,
+    "median_debt": 5325
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 32355,
+    "median_debt": null
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 69282,
+    "median_debt": null
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 40293,
+    "median_debt": null
+   }
+  ],
+  "136215|52": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 41261,
+    "median_debt": 19125
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 77259,
+    "median_debt": 51250
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 78640,
+    "median_debt": 61500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 47840,
+    "median_debt": 19500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 84422,
+    "median_debt": 55167
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 63977,
+    "median_debt": 61500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 91372,
+    "median_debt": 51250
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 45529,
+    "median_debt": 22451
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 65144,
+    "median_debt": 67633
+   }
+  ],
+  "136358|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 33518,
+    "median_debt": 7286
+   }
+  ],
+  "136400|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 31448,
+    "median_debt": 7300
+   }
+  ],
+  "136473|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 31944,
+    "median_debt": 5500
+   }
+  ],
+  "136516|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 29583,
+    "median_debt": 9359
+   }
+  ],
+  "137032|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 45121,
+    "median_debt": 18075
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 53491,
+    "median_debt": null
+   }
+  ],
+  "137032|52": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 53516,
+    "median_debt": 20000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 55786,
+    "median_debt": 26375
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 70138,
+    "median_debt": 55931
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 55964,
+    "median_debt": 26125
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 72737,
+    "median_debt": 30750
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 63661,
+    "median_debt": 29750
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 46419,
+    "median_debt": null
+   }
+  ],
+  "137078|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 35219,
+    "median_debt": 10615
+   }
+  ],
+  "137209|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 32893,
+    "median_debt": 8000
+   }
+  ],
+  "137209|52": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 59527,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 40315,
+    "median_debt": 9627
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 41314,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 40967,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 54370,
+    "median_debt": 14250
+   }
+  ],
+  "138187|11": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 38029,
+    "median_debt": 7125
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 61118,
+    "median_debt": 17875
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 53398,
+    "median_debt": 15750
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 36099,
+    "median_debt": 10430
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 54463,
+    "median_debt": 15125
+   }
+  ],
+  "138187|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 32601,
+    "median_debt": 8750
+   }
+  ],
+  "138187|52": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 38912,
+    "median_debt": 15284
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 50181,
+    "median_debt": 16794
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 41688,
+    "median_debt": 12429
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 40988,
+    "median_debt": 12721
+   }
+  ],
+  "139755|11": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 128965,
+    "median_debt": 19375
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 166436,
+    "median_debt": 21664
+   }
+  ],
+  "139755|52": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 82156,
+    "median_debt": 19500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 168099,
+    "median_debt": 84506
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 154014,
+    "median_debt": 47824
+   }
+  ],
+  "142522|11": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 73113,
+    "median_debt": 13628
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 80350,
+    "median_debt": 11555
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 62270,
+    "median_debt": 16311
+   }
+  ],
+  "142522|19": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 19031,
+    "median_debt": 10760
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 28029,
+    "median_debt": 13997
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 27424,
+    "median_debt": null
+   }
+  ],
+  "142522|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 28310,
+    "median_debt": 10589
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 34362,
+    "median_debt": 15863
+   }
+  ],
+  "142522|30": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 33542,
+    "median_debt": 18961
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 34210,
+    "median_debt": 14310
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 35651,
+    "median_debt": 16141
+   }
+  ],
+  "142522|52": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 38533,
+    "median_debt": 9517
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 58552,
+    "median_debt": 12500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 61152,
+    "median_debt": 10825
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 20659,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 60282,
+    "median_debt": 15279
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 59648,
+    "median_debt": 11000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 78841,
+    "median_debt": 14714
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 36081,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 60560,
+    "median_debt": null
+   }
+  ],
+  "144351|13": [
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 61087,
+    "median_debt": 18044
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 75839,
+    "median_debt": 27435
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 105267,
+    "median_debt": 29606
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 62621,
+    "median_debt": 16884
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 63368,
+    "median_debt": 25199
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 68365,
+    "median_debt": 48500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 45723,
+    "median_debt": 26000
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 58171,
+    "median_debt": 23966
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 49060,
+    "median_debt": 23031
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 59333,
+    "median_debt": 33554
+   }
+  ],
+  "144740|52": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 58808,
+    "median_debt": 23500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 116074,
+    "median_debt": 50761
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 73234,
+    "median_debt": 21500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 81445,
+    "median_debt": 48416
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 64518,
+    "median_debt": 27000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 70933,
+    "median_debt": 19500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 51160,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 84329,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 75232,
+    "median_debt": 19250
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 57499,
+    "median_debt": 19500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 82471,
+    "median_debt": 40999
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 54766,
+    "median_debt": 19000
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 67444,
+    "median_debt": 38049
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 65010,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 106590,
+    "median_debt": null
+   }
+  ],
+  "144865|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 37899,
+    "median_debt": 9152
+   }
+  ],
+  "145637|11": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 101492,
+    "median_debt": 16344
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 83548,
+    "median_debt": 16625
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 50472,
+    "median_debt": 37500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 134501,
+    "median_debt": 15000
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 157956,
+    "median_debt": 22875
+   }
+  ],
+  "145637|52": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 75767,
+    "median_debt": 16048
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 147218,
+    "median_debt": 31588
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 78920,
+    "median_debt": 15500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 86669,
+    "median_debt": 16750
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 96342,
+    "median_debt": 47085
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 82742,
+    "median_debt": 15035
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 84704,
+    "median_debt": 16566
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 80954,
+    "median_debt": 28279
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 70112,
+    "median_debt": 16125
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 71898,
+    "median_debt": 39715
+   }
+  ],
+  "146472|51": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 74156,
+    "median_debt": null
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 85181,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 72866,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 75078,
+    "median_debt": null
+   }
+  ],
+  "149763|51": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 74276,
+    "median_debt": 27375
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 79231,
+    "median_debt": 26250
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 101668,
+    "median_debt": 51250
+   }
+  ],
+  "150987|47": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 48661,
+    "median_debt": 5250
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 46750,
+    "median_debt": 10168
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 78688,
+    "median_debt": null
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 41197,
+    "median_debt": 4507
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 48343,
+    "median_debt": 11899
+   }
+  ],
+  "150987|51": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 37761,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 44667,
+    "median_debt": 9422
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 33497,
+    "median_debt": 9200
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 35564,
+    "median_debt": 15146
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 37210,
+    "median_debt": 7000
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 39174,
+    "median_debt": 10725
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 61296,
+    "median_debt": 10050
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 34386,
+    "median_debt": 6787
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 60262,
+    "median_debt": 19440
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 33364,
+    "median_debt": 10432
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 31059,
+    "median_debt": 12182
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 42075,
+    "median_debt": null
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 25918,
+    "median_debt": 7875
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 74534,
+    "median_debt": 11198
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 49484,
+    "median_debt": 7250
+   }
+  ],
+  "150987|52": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 45364,
+    "median_debt": 8310
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 44779,
+    "median_debt": 9954
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 37274,
+    "median_debt": 8861
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 40567,
+    "median_debt": 9829
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 36102,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 34182,
+    "median_debt": 13462
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 35031,
+    "median_debt": 11000
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 44202,
+    "median_debt": 9814
+   }
+  ],
+  "153214|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 34223,
+    "median_debt": 9868
+   }
+  ],
+  "153214|51": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 37501,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 56952,
+    "median_debt": 15000
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 38817,
+    "median_debt": 15197
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 44717,
+    "median_debt": null
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 44230,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 60015,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 53561,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 67790,
+    "median_debt": 15333
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 45478,
+    "median_debt": 12167
+   }
+  ],
+  "153603|14": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 79517,
+    "median_debt": 25250
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 74047,
+    "median_debt": 18750
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 79106,
+    "median_debt": 23201
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 75489,
+    "median_debt": 21500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 77995,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 83366,
+    "median_debt": 24250
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 81522,
+    "median_debt": 22429
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 119229,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 72014,
+    "median_debt": 25500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 77031,
+    "median_debt": 22971
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 99600,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 79703,
+    "median_debt": 22500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 78621,
+    "median_debt": 23250
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 111454,
+    "median_debt": null
+   }
+  ],
+  "154022|13": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 42526,
+    "median_debt": 31250
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 50665,
+    "median_debt": 41000
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 50564,
+    "median_debt": 38992
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 65651,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 39582,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 39382,
+    "median_debt": 29347
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 50960,
+    "median_debt": 40456
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 33499,
+    "median_debt": 23938
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 39734,
+    "median_debt": 31375
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 50071,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 33428,
+    "median_debt": null
+   }
+  ],
+  "155061|52": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 52539,
+    "median_debt": 22707
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 77547,
+    "median_debt": 29374
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 60972,
+    "median_debt": 22850
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 49990,
+    "median_debt": 17895
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 42847,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 50419,
+    "median_debt": 12970
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 38521,
+    "median_debt": null
+   }
+  ],
+  "155681|24": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 35309,
+    "median_debt": 13000
+   }
+  ],
+  "156471|51": [
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 89837,
+    "median_debt": 51070
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 75929,
+    "median_debt": 24166
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 78918,
+    "median_debt": 33445
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 50657,
+    "median_debt": 15800
+   }
+  ],
+  "156541|52": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 49515,
+    "median_debt": 14834
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 66256,
+    "median_debt": 22550
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 48401,
+    "median_debt": 11481
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 75882,
+    "median_debt": null
+   }
+  ],
+  "157085|44": [
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 55276,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 38808,
+    "median_debt": 20268
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 52636,
+    "median_debt": 30750
+   },
+   {
+    "credential": "First professional degree",
+    "median_earnings_1yr": 90517,
+    "median_debt": 54574
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 47729,
+    "median_debt": 35913
+   }
+  ],
+  "159391|14": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 56058,
+    "median_debt": 19352
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 86700,
+    "median_debt": 15076
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 71816,
+    "median_debt": 20500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 83624,
+    "median_debt": 18367
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 68174,
+    "median_debt": 19081
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 81248,
+    "median_debt": 18500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 99842,
+    "median_debt": 27000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 74039,
+    "median_debt": 20812
+   }
+  ],
+  "159416|52": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 53721,
+    "median_debt": 23413
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 87130,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 52592,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 51647,
+    "median_debt": 20578
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 41602,
+    "median_debt": 19919
+   }
+  ],
+  "160320|12": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 25030,
+    "median_debt": 7917
+   }
+  ],
+  "162928|26": [
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 166818,
+    "median_debt": 71898
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 49426,
+    "median_debt": 86356
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 27731,
+    "median_debt": 12000
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 72716,
+    "median_debt": 43418
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 96186,
+    "median_debt": 42441
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 72385,
+    "median_debt": 77319
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 26717,
+    "median_debt": 10050
+   }
+  ],
+  "162928|51": [
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 101408,
+    "median_debt": 65848
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 110116,
+    "median_debt": 66000
+   },
+   {
+    "credential": "First professional degree",
+    "median_earnings_1yr": 71012,
+    "median_debt": 101083
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 58113,
+    "median_debt": 62484
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 44604,
+    "median_debt": 11700
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 78534,
+    "median_debt": 67861
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 72808,
+    "median_debt": 66140
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 88756,
+    "median_debt": 128122
+   },
+   {
+    "credential": "First professional degree",
+    "median_earnings_1yr": 120985,
+    "median_debt": 171484
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 134412,
+    "median_debt": 56822
+   }
+  ],
+  "163204|11": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 78817,
+    "median_debt": 18362
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 76006,
+    "median_debt": 16491
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 96569,
+    "median_debt": 38666
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 73892,
+    "median_debt": 20492
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 110718,
+    "median_debt": 32380
+   }
+  ],
+  "163204|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 44935,
+    "median_debt": 9500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 46953,
+    "median_debt": 24075
+   }
+  ],
+  "163204|52": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 67046,
+    "median_debt": 17575
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 85371,
+    "median_debt": 35781
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 63169,
+    "median_debt": 17343
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 88867,
+    "median_debt": 41000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 58302,
+    "median_debt": 16107
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 58721,
+    "median_debt": 22244
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 111542,
+    "median_debt": 39744
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 47259,
+    "median_debt": 20250
+   }
+  ],
+  "163426|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 38189,
+    "median_debt": 11000
+   }
+  ],
+  "164368|52": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 53795,
+    "median_debt": 15250
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 82678,
+    "median_debt": 67719
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 67142,
+    "median_debt": 67890
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 87520,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 70842,
+    "median_debt": null
+   }
+  ],
+  "164988|52": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 77263,
+    "median_debt": 18500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 118075,
+    "median_debt": 34167
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 87435,
+    "median_debt": 39970
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 59073,
+    "median_debt": 19500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 68056,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 106639,
+    "median_debt": 39910
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 85259,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 68242,
+    "median_debt": null
+   }
+  ],
+  "167358|11": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 124222,
+    "median_debt": 19500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 131773,
+    "median_debt": 44988
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 99899,
+    "median_debt": 19500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 87482,
+    "median_debt": 32069
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 121048,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 127428,
+    "median_debt": null
+   }
+  ],
+  "167358|14": [
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 116350,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 85859,
+    "median_debt": 24487
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 89939,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 79302,
+    "median_debt": 19500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 84714,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 110872,
+    "median_debt": 21617
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 96270,
+    "median_debt": 21000
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 124342,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 87504,
+    "median_debt": 22500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 96589,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 82701,
+    "median_debt": 23750
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 84093,
+    "median_debt": 21500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 88936,
+    "median_debt": 20500
+   }
+  ],
+  "168847|51": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 54944,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 37173,
+    "median_debt": 20671
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 47858,
+    "median_debt": 35633
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 62606,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 44440,
+    "median_debt": 17650
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 54516,
+    "median_debt": 16625
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 59289,
+    "median_debt": 37425
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 77927,
+    "median_debt": 34392
+   }
+  ],
+  "168847|52": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 45461,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 58233,
+    "median_debt": 28432
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 70773,
+    "median_debt": 34365
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 55017,
+    "median_debt": 33320
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 56515,
+    "median_debt": 26404
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 80626,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 43658,
+    "median_debt": null
+   }
+  ],
+  "169248|52": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 60935,
+    "median_debt": 24648
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 94053,
+    "median_debt": 36219
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 62071,
+    "median_debt": 23625
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 54934,
+    "median_debt": 26250
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 42445,
+    "median_debt": 27000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 65020,
+    "median_debt": 26000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 43187,
+    "median_debt": 28620
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 51145,
+    "median_debt": 24985
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 74064,
+    "median_debt": 37887
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 67958,
+    "median_debt": 25048
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 56932,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 59853,
+    "median_debt": 25000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 44646,
+    "median_debt": 24092
+   }
+  ],
+  "172635|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 35510,
+    "median_debt": 13214
+   }
+  ],
+  "175014|51": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 40285,
+    "median_debt": 26308
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 35778,
+    "median_debt": 11083
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 44049,
+    "median_debt": 24714
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 54909,
+    "median_debt": 37986
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 68545,
+    "median_debt": 36928
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 35661,
+    "median_debt": 12667
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 40196,
+    "median_debt": 22984
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 56978,
+    "median_debt": 23778
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 57562,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 43726,
+    "median_debt": 37075
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 73747,
+    "median_debt": 22708
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 77969,
+    "median_debt": 26354
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 53464,
+    "median_debt": 16264
+   }
+  ],
+  "176017|24": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 46699,
+    "median_debt": null
+   }
+  ],
+  "176071|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 23151,
+    "median_debt": 9432
+   }
+  ],
+  "176178|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 27268,
+    "median_debt": 6000
+   }
+  ],
+  "176965|11": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 61287,
+    "median_debt": 20998
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 64418,
+    "median_debt": 19250
+   }
+  ],
+  "177065|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 50359,
+    "median_debt": 23000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 48670,
+    "median_debt": 23583
+   }
+  ],
+  "177065|52": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 50874,
+    "median_debt": 22000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 57602,
+    "median_debt": 25000
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 70753,
+    "median_debt": 40400
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 59919,
+    "median_debt": 18170
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 58410,
+    "median_debt": 20364
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 56844,
+    "median_debt": 17555
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 53348,
+    "median_debt": 24334
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 69860,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 54734,
+    "median_debt": 19000
+   }
+  ],
+  "177472|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 30673,
+    "median_debt": 9300
+   }
+  ],
+  "178396|5": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 54399,
+    "median_debt": 19500
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 42440,
+    "median_debt": 18654
+   }
+  ],
+  "179894|52": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 47615,
+    "median_debt": 20500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 86613,
+    "median_debt": 43796
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 73583,
+    "median_debt": 41000
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 80181,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 63531,
+    "median_debt": 45587
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 98370,
+    "median_debt": null
+   }
+  ],
+  "183026|11": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 49564,
+    "median_debt": 16500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 69663,
+    "median_debt": 27252
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 85280,
+    "median_debt": 36900
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 57582,
+    "median_debt": 14746
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 73429,
+    "median_debt": 25784
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 41435,
+    "median_debt": 22366
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 67024,
+    "median_debt": 22000
+   }
+  ],
+  "183026|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 44405,
+    "median_debt": 13495
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 56052,
+    "median_debt": 12500
+   }
+  ],
+  "183026|42": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 42049,
+    "median_debt": 19833
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 53198,
+    "median_debt": 32800
+   }
+  ],
+  "183026|52": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 48734,
+    "median_debt": 17800
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 62987,
+    "median_debt": 20608
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 84945,
+    "median_debt": 28700
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 79492,
+    "median_debt": 28700
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 46970,
+    "median_debt": 16500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 57136,
+    "median_debt": 24492
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 74589,
+    "median_debt": 41000
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 64937,
+    "median_debt": 32800
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 65606,
+    "median_debt": 19834
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 82116,
+    "median_debt": 32800
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 68130,
+    "median_debt": 34868
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 63878,
+    "median_debt": 31766
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 84350,
+    "median_debt": 33984
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 80649,
+    "median_debt": 20920
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 83585,
+    "median_debt": 28724
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 44453,
+    "median_debt": 16500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 54132,
+    "median_debt": 22833
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 64993,
+    "median_debt": 32800
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 75993,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 33295,
+    "median_debt": 17582
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 43504,
+    "median_debt": 26667
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 86182,
+    "median_debt": 17836
+   }
+  ],
+  "183743|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 34697,
+    "median_debt": 11000
+   }
+  ],
+  "187532|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 37232,
+    "median_debt": 6168
+   }
+  ],
+  "190512|52": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 58730,
+    "median_debt": 11250
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 124832,
+    "median_debt": 42172
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 61778,
+    "median_debt": 10062
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 82000,
+    "median_debt": 20500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 51187,
+    "median_debt": 12098
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 82249,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 60591,
+    "median_debt": 12500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 55203,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 63219,
+    "median_debt": 11750
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 64443,
+    "median_debt": 9000
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 88098,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 73249,
+    "median_debt": 12500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 91135,
+    "median_debt": 36840
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 61645,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 90893,
+    "median_debt": 20500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 53472,
+    "median_debt": 10250
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 64789,
+    "median_debt": null
+   }
+  ],
+  "190521|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 31247,
+    "median_debt": 6500
+   }
+  ],
+  "190558|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 36306,
+    "median_debt": 10505
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 45949,
+    "median_debt": null
+   }
+  ],
+  "190585|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 32736,
+    "median_debt": 8593
+   }
+  ],
+  "190619|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 33598,
+    "median_debt": 6000
+   }
+  ],
+  "190628|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 34476,
+    "median_debt": null
+   }
+  ],
+  "190628|52": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 41308,
+    "median_debt": 5180
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 40515,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 37388,
+    "median_debt": null
+   }
+  ],
+  "190673|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 30640,
+    "median_debt": 6820
+   }
+  ],
+  "193478|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 32428,
+    "median_debt": 10500
+   }
+  ],
+  "195234|13": [
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 54159,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 128094,
+    "median_debt": null
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 123942,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 48468,
+    "median_debt": 21500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 52644,
+    "median_debt": 41000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 45458,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 57321,
+    "median_debt": null
+   }
+  ],
+  "196680|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 54256,
+    "median_debt": 10500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 58001,
+    "median_debt": 8333
+   }
+  ],
+  "198534|52": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 33139,
+    "median_debt": 12924
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 32655,
+    "median_debt": 12803
+   }
+  ],
+  "199856|11": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 49345,
+    "median_debt": 11500
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 56620,
+    "median_debt": 14250
+   }
+  ],
+  "199856|52": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 39591,
+    "median_debt": 15250
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 40295,
+    "median_debt": 16911
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 42153,
+    "median_debt": 13000
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 38147,
+    "median_debt": 16248
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 67753,
+    "median_debt": 19000
+   }
+  ],
+  "201885|11": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 72347,
+    "median_debt": 21500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 95350,
+    "median_debt": 39833
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 44711,
+    "median_debt": 15246
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 75197,
+    "median_debt": 18805
+   }
+  ],
+  "202222|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 35632,
+    "median_debt": 8250
+   }
+  ],
+  "202356|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 34972,
+    "median_debt": 6641
+   }
+  ],
+  "203331|52": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 49341,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 51204,
+    "median_debt": 3000
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 49826,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 46565,
+    "median_debt": null
+   }
+  ],
+  "204857|51": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 56158,
+    "median_debt": 17500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 36991,
+    "median_debt": 22125
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 57790,
+    "median_debt": 41000
+   },
+   {
+    "credential": "First professional degree",
+    "median_earnings_1yr": 71396,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 48894,
+    "median_debt": 22775
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 92672,
+    "median_debt": 34166
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 85692,
+    "median_debt": 58450
+   },
+   {
+    "credential": "First professional degree",
+    "median_earnings_1yr": 63385,
+    "median_debt": 265291
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 39804,
+    "median_debt": 26286
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 46741,
+    "median_debt": 37767
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 51783,
+    "median_debt": 46756
+   },
+   {
+    "credential": "First professional degree",
+    "median_earnings_1yr": 74905,
+    "median_debt": 61500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 34890,
+    "median_debt": 23000
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 54118,
+    "median_debt": 29041
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 66532,
+    "median_debt": 12375
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 83529,
+    "median_debt": 15475
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 105261,
+    "median_debt": 33726
+   },
+   {
+    "credential": "First professional degree",
+    "median_earnings_1yr": 117446,
+    "median_debt": null
+   }
+  ],
+  "205470|51": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 52041,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 67941,
+    "median_debt": 15592
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 41959,
+    "median_debt": 17316
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 38461,
+    "median_debt": 11073
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 65617,
+    "median_debt": 13000
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 38055,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 74534,
+    "median_debt": 13435
+   }
+  ],
+  "205470|52": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 20323,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 46708,
+    "median_debt": 10500
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 13322,
+    "median_debt": 2735
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 40636,
+    "median_debt": 2750
+   }
+  ],
+  "209551|45": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 43515,
+    "median_debt": 19500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 30713,
+    "median_debt": 18335
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 52722,
+    "median_debt": 15277
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 45456,
+    "median_debt": 17834
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 41359,
+    "median_debt": 19749
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 39891,
+    "median_debt": 19500
+   }
+  ],
+  "209746|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 37051,
+    "median_debt": 10500
+   }
+  ],
+  "209807|52": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 60449,
+    "median_debt": 16866
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 96412,
+    "median_debt": 41000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 63873,
+    "median_debt": 16668
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 60668,
+    "median_debt": 18300
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 59188,
+    "median_debt": 19743
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 47931,
+    "median_debt": 15278
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 90275,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 76595,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 37245,
+    "median_debt": 20678
+   }
+  ],
+  "210146|30": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 45548,
+    "median_debt": null
+   }
+  ],
+  "215062|52": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 108743,
+    "median_debt": 19250
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 202471,
+    "median_debt": 75483
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 207964,
+    "median_debt": 81000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 154404,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 243343,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 106959,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 125147,
+    "median_debt": 11250
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 142746,
+    "median_debt": 80237
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 89454,
+    "median_debt": 7500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 169017,
+    "median_debt": 90708
+   }
+  ],
+  "215105|50": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 27214,
+    "median_debt": 25874
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 30734,
+    "median_debt": 26000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 27895,
+    "median_debt": 26000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 25087,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 23146,
+    "median_debt": 26375
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 31845,
+    "median_debt": 25125
+   }
+  ],
+  "216339|52": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 55705,
+    "median_debt": 23375
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 68864,
+    "median_debt": 23250
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 135765,
+    "median_debt": 44625
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 67901,
+    "median_debt": 24250
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 83683,
+    "median_debt": 20500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 49661,
+    "median_debt": 23750
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 112339,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 64646,
+    "median_debt": 20500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 47940,
+    "median_debt": 25267
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 74619,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 52521,
+    "median_debt": 25000
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 77485,
+    "median_debt": 40975
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 51944,
+    "median_debt": 24499
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 79641,
+    "median_debt": 20500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 100184,
+    "median_debt": 20500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 54969,
+    "median_debt": 22093
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 64346,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 70465,
+    "median_debt": 22875
+   }
+  ],
+  "218113|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 34574,
+    "median_debt": 12144
+   }
+  ],
+  "218885|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 30598,
+    "median_debt": 5500
+   }
+  ],
+  "220552|51": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 30479,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 60111,
+    "median_debt": 28260
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 66134,
+    "median_debt": 33837
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 28683,
+    "median_debt": 9500
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 39542,
+    "median_debt": 22419
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 59128,
+    "median_debt": 24125
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 66384,
+    "median_debt": 27142
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 111525,
+    "median_debt": 191578
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 37850,
+    "median_debt": 20000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 36277,
+    "median_debt": 39870
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 35443,
+    "median_debt": 17888
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 44546,
+    "median_debt": 33667
+   },
+   {
+    "credential": "First professional degree",
+    "median_earnings_1yr": 114391,
+    "median_debt": 258983
+   },
+   {
+    "credential": "First professional degree",
+    "median_earnings_1yr": 75209,
+    "median_debt": 133907
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 78574,
+    "median_debt": 28209
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 90495,
+    "median_debt": 51035
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 51986,
+    "median_debt": 13723
+   }
+  ],
+  "222992|11": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 55385,
+    "median_debt": 9000
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 48921,
+    "median_debt": 15905
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 51775,
+    "median_debt": 15588
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 47207,
+    "median_debt": 18875
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 52904,
+    "median_debt": 15250
+   }
+  ],
+  "222992|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 43646,
+    "median_debt": 10487
+   }
+  ],
+  "223816|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 42089,
+    "median_debt": 11000
+   }
+  ],
+  "224615|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 35754,
+    "median_debt": 9627
+   }
+  ],
+  "224615|47": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 44447,
+    "median_debt": 10118
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 53020,
+    "median_debt": null
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 47206,
+    "median_debt": 6519
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 48670,
+    "median_debt": null
+   }
+  ],
+  "224615|52": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 42157,
+    "median_debt": 7250
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 46398,
+    "median_debt": 12000
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 46858,
+    "median_debt": 13875
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 52507,
+    "median_debt": 10257
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 50835,
+    "median_debt": null
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 35104,
+    "median_debt": 9962
+   }
+  ],
+  "225423|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 36328,
+    "median_debt": 12435
+   }
+  ],
+  "225432|30": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 50752,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 91443,
+    "median_debt": 30875
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 54085,
+    "median_debt": 18917
+   }
+  ],
+  "226204|52": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 21236,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 29067,
+    "median_debt": null
+   }
+  ],
+  "227182|52": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 45021,
+    "median_debt": 7876
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 46820,
+    "median_debt": 16249
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 36152,
+    "median_debt": 10875
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 40561,
+    "median_debt": 20687
+   }
+  ],
+  "227216|11": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 75552,
+    "median_debt": 19500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 111807,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 61401,
+    "median_debt": 15375
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 58925,
+    "median_debt": 40039
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 49624,
+    "median_debt": 36376
+   }
+  ],
+  "227216|30": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 43869,
+    "median_debt": 15250
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 54449,
+    "median_debt": 17492
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 56496,
+    "median_debt": 34050
+   }
+  ],
+  "228459|30": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 39790,
+    "median_debt": 20500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 50630,
+    "median_debt": 18570
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 66614,
+    "median_debt": null
+   }
+  ],
+  "228723|30": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 34756,
+    "median_debt": 16679
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 45705,
+    "median_debt": 13062
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 45164,
+    "median_debt": 17000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 52025,
+    "median_debt": 17490
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 91450,
+    "median_debt": null
+   }
+  ],
+  "228769|11": [
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 82747,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 59152,
+    "median_debt": 14996
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 97248,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 86546,
+    "median_debt": 16334
+   }
+  ],
+  "228769|13": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 52046,
+    "median_debt": 13160
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 45568,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 62068,
+    "median_debt": 18803
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 66588,
+    "median_debt": 18439
+   }
+  ],
+  "228769|51": [
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 69807,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 58412,
+    "median_debt": 41000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 42217,
+    "median_debt": 21902
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 103379,
+    "median_debt": 35106
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 89518,
+    "median_debt": 17708
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 114197,
+    "median_debt": 45500
+   }
+  ],
+  "228778|30": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 36821,
+    "median_debt": 17363
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 43073,
+    "median_debt": 18600
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 41739,
+    "median_debt": 15000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 53039,
+    "median_debt": 18500
+   }
+  ],
+  "228778|52": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 73593,
+    "median_debt": 14639
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 171077,
+    "median_debt": 116002
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 75207,
+    "median_debt": 19000
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 78245,
+    "median_debt": 26000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 81536,
+    "median_debt": 18975
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 89780,
+    "median_debt": 17112
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 90677,
+    "median_debt": 58200
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 66934,
+    "median_debt": 17858
+   }
+  ],
+  "228787|30": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 61541,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 47439,
+    "median_debt": 16475
+   }
+  ],
+  "228787|52": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 60541,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 55152,
+    "median_debt": 16750
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 123562,
+    "median_debt": 47250
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 62823,
+    "median_debt": 18000
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 74514,
+    "median_debt": 28139
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 66810,
+    "median_debt": 15678
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 54489,
+    "median_debt": 17062
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 60566,
+    "median_debt": 15750
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 63459,
+    "median_debt": 19947
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 89627,
+    "median_debt": 41000
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 120725,
+    "median_debt": 29596
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 59073,
+    "median_debt": 14000
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 62109,
+    "median_debt": null
+   }
+  ],
+  "229416|47": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 47064,
+    "median_debt": 13625
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 47758,
+    "median_debt": 17385
+   }
+  ],
+  "230603|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 35257,
+    "median_debt": 10225
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 43045,
+    "median_debt": 12500
+   }
+  ],
+  "230737|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 33885,
+    "median_debt": 10500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 46113,
+    "median_debt": 10500
+   }
+  ],
+  "230746|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 45357,
+    "median_debt": 7186
+   }
+  ],
+  "232450|24": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 30751,
+    "median_debt": 5500
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 32208,
+    "median_debt": 5500
+   }
+  ],
+  "232557|13": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 29281,
+    "median_debt": 16540
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 48457,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 54902,
+    "median_debt": 34165
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 60081,
+    "median_debt": 27333
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 59734,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 46607,
+    "median_debt": 29166
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 53449,
+    "median_debt": 33764
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 52788,
+    "median_debt": 41470
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 29271,
+    "median_debt": 17334
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 35773,
+    "median_debt": 26416
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 50309,
+    "median_debt": 32500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 51773,
+    "median_debt": 31191
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 35861,
+    "median_debt": 21056
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 49884,
+    "median_debt": 20500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 38339,
+    "median_debt": 28984
+   }
+  ],
+  "232557|42": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 34760,
+    "median_debt": 23000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 37243,
+    "median_debt": 25000
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 47891,
+    "median_debt": 47833
+   }
+  ],
+  "232557|51": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 35429,
+    "median_debt": 20500
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 30929,
+    "median_debt": 24865
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 50601,
+    "median_debt": 29051
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 65734,
+    "median_debt": 38763
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 69826,
+    "median_debt": 20832
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 50067,
+    "median_debt": 32399
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 38008,
+    "median_debt": 20500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 58114,
+    "median_debt": 33967
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 76136,
+    "median_debt": 25697
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 100035,
+    "median_debt": 32509
+   }
+  ],
+  "232946|24": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 33190,
+    "median_debt": 8000
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 38226,
+    "median_debt": 10525
+   }
+  ],
+  "233684|52": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 47746,
+    "median_debt": 22310
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 56302,
+    "median_debt": 42374
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 58645,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 72679,
+    "median_debt": 58211
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 46294,
+    "median_debt": 20895
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 56862,
+    "median_debt": 37594
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 65736,
+    "median_debt": 54416
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 60898,
+    "median_debt": 64543
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 66250,
+    "median_debt": 65762
+   }
+  ],
+  "234669|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 50710,
+    "median_debt": 7166
+   }
+  ],
+  "234933|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 33224,
+    "median_debt": 9250
+   }
+  ],
+  "235167|24": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 31116,
+    "median_debt": 18170
+   }
+  ],
+  "238263|51": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 60225,
+    "median_debt": 15000
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 49099,
+    "median_debt": 9883
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 32705,
+    "median_debt": 9528
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 33154,
+    "median_debt": null
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 62582,
+    "median_debt": 6455
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 65483,
+    "median_debt": 11500
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 37851,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 74868,
+    "median_debt": 15875
+   }
+  ],
+  "238759|51": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 36734,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 52479,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 50874,
+    "median_debt": 12815
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 35127,
+    "median_debt": 16334
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 73278,
+    "median_debt": 13000
+   }
+  ],
+  "242972|12": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 15757,
+    "median_debt": 9500
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 17762,
+    "median_debt": 9627
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 13580,
+    "median_debt": 11250
+   }
+  ],
+  "243601|51": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 11536,
+    "median_debt": 14535
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 23743,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 35942,
+    "median_debt": 47546
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 21052,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 29917,
+    "median_debt": 24155
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 16762,
+    "median_debt": 13337
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 84929,
+    "median_debt": 41000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 33430,
+    "median_debt": 43312
+   }
+  ],
+  "364025|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 35776,
+    "median_debt": 7876
+   }
+  ],
+  "366395|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 35032,
+    "median_debt": 6798
+   }
+  ],
+  "369400|47": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 40853,
+    "median_debt": 11996
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 46617,
+    "median_debt": 15553
+   }
+  ],
+  "384333|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 37087,
+    "median_debt": 6569
+   }
+  ],
+  "413413|13": [
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 56175,
+    "median_debt": 21822
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 61388,
+    "median_debt": 28475
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 65069,
+    "median_debt": 33843
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 90127,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 68907,
+    "median_debt": 32231
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 56259,
+    "median_debt": 30314
+   },
+   {
+    "credential": "First professional degree",
+    "median_earnings_1yr": 57172,
+    "median_debt": 53032
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 46167,
+    "median_debt": 29639
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 57569,
+    "median_debt": 34145
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 81784,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 69722,
+    "median_debt": null
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 85135,
+    "median_debt": null
+   }
+  ],
+  "413413|42": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 42970,
+    "median_debt": 20572
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 55624,
+    "median_debt": 28175
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 50559,
+    "median_debt": 34577
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 57103,
+    "median_debt": 36589
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 57630,
+    "median_debt": 37815
+   }
+  ],
+  "413413|51": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 70240,
+    "median_debt": 21112
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 87650,
+    "median_debt": 28223
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 61125,
+    "median_debt": 58108
+   },
+   {
+    "credential": "First professional degree",
+    "median_earnings_1yr": 51899,
+    "median_debt": 60654
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 50206,
+    "median_debt": 24791
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 48208,
+    "median_debt": 25210
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 64710,
+    "median_debt": 43001
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 73588,
+    "median_debt": null
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 63584,
+    "median_debt": 41630
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 94214,
+    "median_debt": 21009
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 111341,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 98439,
+    "median_debt": 17337
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 94212,
+    "median_debt": 6509
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 107911,
+    "median_debt": 17349
+   }
+  ],
+  "433387|11": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 85048,
+    "median_debt": 15036
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 86272,
+    "median_debt": 11509
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 93757,
+    "median_debt": 18119
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 100883,
+    "median_debt": 13476
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 97728,
+    "median_debt": 14104
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 119532,
+    "median_debt": 10106
+   }
+  ],
+  "433387|13": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 43747,
+    "median_debt": 12870
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 54354,
+    "median_debt": 16220
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 62983,
+    "median_debt": 7812
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 73981,
+    "median_debt": 15070
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 64860,
+    "median_debt": 10324
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 47786,
+    "median_debt": 16288
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 60204,
+    "median_debt": 15301
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 48541,
+    "median_debt": 16967
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 61461,
+    "median_debt": 11931
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 67436,
+    "median_debt": 9914
+   }
+  ],
+  "433387|51": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 70421,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 68018,
+    "median_debt": 15809
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 100359,
+    "median_debt": 17218
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 91037,
+    "median_debt": 10737
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 105611,
+    "median_debt": 17322
+   }
+  ],
+  "433387|52": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 70584,
+    "median_debt": 17299
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 89182,
+    "median_debt": 13816
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 62743,
+    "median_debt": 15102
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 78816,
+    "median_debt": 13605
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 63341,
+    "median_debt": 11664
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 86834,
+    "median_debt": 11376
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 108389,
+    "median_debt": 12839
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 59001,
+    "median_debt": 14249
+   }
+  ],
+  "441371|51": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 32799,
+    "median_debt": 8592
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 27248,
+    "median_debt": 12291
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 28818,
+    "median_debt": 18822
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 30771,
+    "median_debt": 13809
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 31147,
+    "median_debt": 6498
+   }
+  ],
+  "442329|48": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 40148,
+    "median_debt": 9500
+   }
+  ],
+  "442611|47": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 46664,
+    "median_debt": 13756
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 47922,
+    "median_debt": 14253
+   }
+  ],
+  "443252|15": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 34262,
+    "median_debt": 9500
+   }
+  ],
+  "444787|51": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 69932,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 79165,
+    "median_debt": 37500
+   }
+  ],
+  "446260|12": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 30234,
+    "median_debt": 6802
+   }
+  ],
+  "447050|51": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 113311,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 121934,
+    "median_debt": 37697
+   }
+  ],
+  "448248|51": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 29370,
+    "median_debt": null
+   }
+  ],
+  "449339|52": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 49438,
+    "median_debt": 19000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 57104,
+    "median_debt": 14982
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 60633,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 56322,
+    "median_debt": 15378
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 64017,
+    "median_debt": 17511
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 75973,
+    "median_debt": 31561
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 53479,
+    "median_debt": 41800
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 48950,
+    "median_debt": 19000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 54514,
+    "median_debt": 24411
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 81521,
+    "median_debt": 38234
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 52062,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 45616,
+    "median_debt": 27933
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 65446,
+    "median_debt": 17166
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 86686,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 53534,
+    "median_debt": 23661
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 62489,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 31684,
+    "median_debt": 17000
+   }
+  ],
+  "450933|52": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 58078,
+    "median_debt": 16932
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 65643,
+    "median_debt": 27550
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 75204,
+    "median_debt": 46790
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 62249,
+    "median_debt": 22930
+   }
+  ],
+  "454227|51": [
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 72442,
+    "median_debt": 30158
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 89974,
+    "median_debt": 21656
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 107822,
+    "median_debt": 44166
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 118086,
+    "median_debt": 45069
+   }
+  ],
+  "454810|12": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 31885,
+    "median_debt": 15567
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 36228,
+    "median_debt": 21935
+   }
+  ],
+  "459204|51": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 39720,
+    "median_debt": 5500
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 38300,
+    "median_debt": 7251
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 40087,
+    "median_debt": 5500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 143152,
+    "median_debt": 41195
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 69801,
+    "median_debt": 16649
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 72818,
+    "median_debt": 14273
+   }
+  ],
+  "475121|51": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 32908,
+    "median_debt": 26417
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 45014,
+    "median_debt": 28374
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 53376,
+    "median_debt": 41000
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 42087,
+    "median_debt": 20000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 45579,
+    "median_debt": 44894
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 90102,
+    "median_debt": 61000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 79957,
+    "median_debt": 23833
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 104756,
+    "median_debt": 61500
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 108337,
+    "median_debt": null
+   }
+  ],
+  "480019|49": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 41710,
+    "median_debt": 6314
+   }
+  ],
+  "482477|11": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 48504,
+    "median_debt": 16097
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 52378,
+    "median_debt": 25189
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 61182,
+    "median_debt": 42329
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 61471,
+    "median_debt": 42724
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 36210,
+    "median_debt": 15625
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 38388,
+    "median_debt": 36885
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 50027,
+    "median_debt": 23462
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 65000,
+    "median_debt": 48220
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 81118,
+    "median_debt": 41000
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 72866,
+    "median_debt": 30592
+   }
+  ],
+  "482477|52": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 46065,
+    "median_debt": 14250
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 46195,
+    "median_debt": 25161
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 56514,
+    "median_debt": 46524
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 61031,
+    "median_debt": 35378
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 77658,
+    "median_debt": 45795
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 71469,
+    "median_debt": 37845
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 50831,
+    "median_debt": 42748
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 71991,
+    "median_debt": 41771
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 62539,
+    "median_debt": 41000
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 61788,
+    "median_debt": 44950
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 60727,
+    "median_debt": 30750
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 79981,
+    "median_debt": 49425
+   }
+  ],
+  "482680|24": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 35004,
+    "median_debt": 9000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 41155,
+    "median_debt": 19760
+   }
+  ],
+  "483045|51": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 31246,
+    "median_debt": null
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 49871,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 51615,
+    "median_debt": 9180
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 67186,
+    "median_debt": 14056
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 46378,
+    "median_debt": 5766
+   }
+  ],
+  "483124|13": [
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 56157,
+    "median_debt": 37925
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 66348,
+    "median_debt": 32744
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 66406,
+    "median_debt": 31925
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 59609,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 59166,
+    "median_debt": 30906
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 61505,
+    "median_debt": 68991
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 55841,
+    "median_debt": 29700
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 33802,
+    "median_debt": 29879
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 42331,
+    "median_debt": 20875
+   }
+  ],
+  "483124|42": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 41128,
+    "median_debt": 17750
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 52870,
+    "median_debt": 35736
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 28866,
+    "median_debt": 19781
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 54340,
+    "median_debt": 33901
+   }
+  ],
+  "483124|52": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 52318,
+    "median_debt": 14135
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 65187,
+    "median_debt": 20159
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 86757,
+    "median_debt": 33883
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 63697,
+    "median_debt": 16250
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 53321,
+    "median_debt": 19737
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 87299,
+    "median_debt": 46818
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 68526,
+    "median_debt": 17500
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 76080,
+    "median_debt": 18624
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 103101,
+    "median_debt": 46832
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 54762,
+    "median_debt": 14824
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 53815,
+    "median_debt": 17152
+   }
+  ],
+  "484613|30": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 45736,
+    "median_debt": 41504
+   }
+  ],
+  "484613|51": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 34375,
+    "median_debt": 9500
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 46327,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 51349,
+    "median_debt": 34451
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 65768,
+    "median_debt": 30581
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 54463,
+    "median_debt": 54614
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 64661,
+    "median_debt": 53000
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 105687,
+    "median_debt": 23206
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 107300,
+    "median_debt": 12111
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 118357,
+    "median_debt": 28549
+   }
+  ],
+  "484613|52": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 47836,
+    "median_debt": 7125
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 44203,
+    "median_debt": 20000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 63073,
+    "median_debt": 29688
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 73255,
+    "median_debt": 25780
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 73762,
+    "median_debt": 51128
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 40458,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 56335,
+    "median_debt": 36722
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 68357,
+    "median_debt": null
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 58519,
+    "median_debt": 17873
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 50169,
+    "median_debt": 7125
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 60741,
+    "median_debt": null
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 77435,
+    "median_debt": null
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 50978,
+    "median_debt": 7125
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 68487,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 62915,
+    "median_debt": 43248
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 58733,
+    "median_debt": 38227
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 79769,
+    "median_debt": 26076
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 48532,
+    "median_debt": 10704
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 58036,
+    "median_debt": null
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 55392,
+    "median_debt": null
+   }
+  ],
+  "484631|52": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 47836,
+    "median_debt": 7125
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 63073,
+    "median_debt": 29688
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 73255,
+    "median_debt": 25780
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 56335,
+    "median_debt": 36722
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 68357,
+    "median_debt": null
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 50978,
+    "median_debt": 7125
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 68487,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 62915,
+    "median_debt": 43248
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 48532,
+    "median_debt": 10704
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 58036,
+    "median_debt": null
+   }
+  ],
+  "486798|48": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 40148,
+    "median_debt": 9500
+   }
+  ],
+  "488679|52": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 57924,
+    "median_debt": 24250
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 59704,
+    "median_debt": 26029
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 88880,
+    "median_debt": 37620
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 50272,
+    "median_debt": 21924
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 60413,
+    "median_debt": 25096
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 75315,
+    "median_debt": 25434
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 54566,
+    "median_debt": 19500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 77458,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 51806,
+    "median_debt": 46757
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 72244,
+    "median_debt": 41794
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 73745,
+    "median_debt": null
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 72522,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 52608,
+    "median_debt": 18473
+   }
+  ],
+  "488837|49": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 51727,
+    "median_debt": 6354
+   }
+  ],
+  "489779|11": [
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 87219,
+    "median_debt": null
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 67807,
+    "median_debt": 37612
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 87833,
+    "median_debt": 44359
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 45650,
+    "median_debt": 21000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 78740,
+    "median_debt": 31960
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 107381,
+    "median_debt": 37233
+   }
+  ],
+  "489779|51": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 42367,
+    "median_debt": 4826
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 47924,
+    "median_debt": 24312
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 34120,
+    "median_debt": 14750
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 53052,
+    "median_debt": 22027
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 66110,
+    "median_debt": 37640
+   },
+   {
+    "credential": "Award < Bachelor's",
+    "median_earnings_1yr": 34235,
+    "median_debt": 20000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 41561,
+    "median_debt": 42198
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 60378,
+    "median_debt": 40471
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 44734,
+    "median_debt": 25000
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 93419,
+    "median_debt": 38360
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 74441,
+    "median_debt": 24697
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 87065,
+    "median_debt": 19646
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 108861,
+    "median_debt": 54091
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 118178,
+    "median_debt": 32367
+   }
+  ],
+  "489779|52": [
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 43999,
+    "median_debt": 26390
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 57740,
+    "median_debt": 4065
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 66177,
+    "median_debt": 30896
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 87898,
+    "median_debt": 43874
+   },
+   {
+    "credential": "Graduate/Professional certificate (other)",
+    "median_earnings_1yr": 71845,
+    "median_debt": null
+   },
+   {
+    "credential": "Associate's degree",
+    "median_earnings_1yr": 38555,
+    "median_debt": 23880
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 56361,
+    "median_debt": 34689
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 72982,
+    "median_debt": 41000
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 60412,
+    "median_debt": 35500
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 73682,
+    "median_debt": 40009
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 61588,
+    "median_debt": 37484
+   }
+  ],
+  "490805|51": [
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 38146,
+    "median_debt": 17213
+   },
+   {
+    "credential": "Bachelor's degree",
+    "median_earnings_1yr": 84230,
+    "median_debt": 18106
+   },
+   {
+    "credential": "Master's degree",
+    "median_earnings_1yr": 106158,
+    "median_debt": 34408
+   }
+  ]
+ }
 }
