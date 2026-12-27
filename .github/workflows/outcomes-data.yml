@@ -4,7 +4,7 @@ name: Real outcomes data
 # plus docs/OUTCOME_CHECK.md, then commits them to the branch that triggered the run.
 on:
   push:
-    branches: ["claude/ai-matching"]
+    branches: ["claude/ai-matching", "claude/outcomes-*"]
     paths: ["app/build_outcomes.py", ".github/workflows/outcomes-data.yml", "data_snapshots/scorecard_fos_url.txt"]
   workflow_dispatch:
 
@@ -29,7 +29,10 @@ jobs:
             echo "::notice::Add the 'Most Recent Data by Field of Study' download link to data_snapshots/scorecard_fos_url.txt to build outcomes."
             echo "skip=1" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          python app/build_outcomes.py --url "$(head -n1 data_snapshots/scorecard_fos_url.txt)"
+          if ! python app/build_outcomes.py --url "$(head -n1 data_snapshots/scorecard_fos_url.txt)"; then
+            echo "::warning::The Scorecard download was refused from GitHub. Build locally with: python app/build_outcomes.py --csv <file>"
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+          fi
       - name: Commit the rebuilt data
         if: steps.build.outputs.skip != '1'
         run: |
