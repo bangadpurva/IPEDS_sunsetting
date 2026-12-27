@@ -259,10 +259,10 @@ test('graduate earnings from College Scorecard appear when outcome data is prese
   await expect(earnings).toContainText('$61,234');
 });
 
-test('without outcome data the explorer still works', async ({ page }) => {
+test('without outcome data the explorer still works and hides the earnings rows', async ({ page }) => {
   await page.route('**/data/outcomes.json', route => route.fulfill({ status: 404, body: '' }));
   await startExploring(page, 'nursing');
   await page.getByRole('button', { name: 'Why this field?' }).first().click();
-  const earnings = page.locator('dt', { hasText: 'Graduates’ earnings, 1 year after' }).first().locator('xpath=following-sibling::dd');
-  await expect(earnings).toContainText('Not available');
+  await expect(page.getByRole('heading', { name: 'What the evidence says' })).toBeVisible();
+  await expect(page.locator('dt', { hasText: 'Graduates’ earnings, 1 year after' })).toHaveCount(0);
 });
