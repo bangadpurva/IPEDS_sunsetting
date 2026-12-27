@@ -17,7 +17,6 @@ const pct = (value?: number | null) => value == null ? 'not reported' : `${value
 
 /** Remove control and bidirectional-override characters that can hide instructions. */
 export function cleanText(value: unknown, max: number): string {
-  // eslint-disable-next-line no-control-regex
   return String(value ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, '').trim().slice(0, max);
 }
 

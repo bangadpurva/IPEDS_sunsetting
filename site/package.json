@@ -11,7 +11,8 @@
     "start": "vinext start",
     "test": "node --experimental-strip-types --test app/explore/location.test.ts app/api/coach/coach.test.ts app/api/coach/agent.test.ts app/api/coach/hardening.test.ts evals/coach-eval.test.ts",
     "eval:coach": "node --experimental-strip-types evals/coach-eval.ts",
-    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next"
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "next": "^16.4.2",
@@ -19,9 +20,11 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@cloudflare/vite-plugin": "^1.64.0",
     "@cloudflare/workers-types": "^5.20261019.1",
     "@openai/sites-vite-plugin": "^0.1.0 || ^0.2.0",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "4.2.1",
     "@types/node": "22.19.19",
     "@types/react": "^19.3.0",

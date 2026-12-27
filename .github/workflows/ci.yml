@@ -49,3 +49,30 @@ jobs:
         run: npm run build
       - name: Dependency audit
         run: npm audit --audit-level=high --omit=dev
+
+  browser:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.13"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: End-to-end tests (desktop and phone)
+        run: npm run test:e2e
+      - name: Upload screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-test-results
+          path: |
+            site/test-results
+            site/playwright-report
+          retention-days: 30
