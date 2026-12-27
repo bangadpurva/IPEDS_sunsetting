@@ -1,5 +1,5 @@
 // Health check for uptime monitors. Reports only whether things are configured, never values.
-import { modelEnabled } from '../coach/providers';
+import { modelEnabled } from '../coach/providers.ts';
 
 export function GET() {
   const env = process.env as Record<string, string | undefined>;

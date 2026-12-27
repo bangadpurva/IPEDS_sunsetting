@@ -85,7 +85,7 @@ class CoachFailureTests(unittest.TestCase):
             "cip2_name": "Computer & Information Sciences",
             "awlevel_name": "Bachelor's degree",
             "sunset_label": "Growth/Stable",
-            "alignment": "Strong",
+            "alignment": "In step",
             "program_net_pct_change": 5,
             "bls_growth_by_degree": 12,
             "bls_annual_openings_mapped": 1000,

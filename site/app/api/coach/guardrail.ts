@@ -1,4 +1,4 @@
-import type { CoachEvidence } from './coach';
+import type { CoachEvidence } from './coach.ts';
 
 // Overconfident language. "Guarantee" is allowed when it is negated ("this is not a
 // guarantee", "we can't guarantee"), because that is the cautious phrasing we want.

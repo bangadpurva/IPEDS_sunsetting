@@ -1,9 +1,9 @@
-import { modelPrompt, normalizeCoachRequest, rulesResponse } from './coach';
-import { extractLearnerProfile, nextProfileQuestion } from './profile';
-import { verifyCoachAnswer } from './guardrail';
-import { checkCoachRateLimit, takeModelBudget } from './rate-limit';
-import { askConfiguredModel, modelBudgetPerMinute, modelEnabled } from './providers';
-import { API_HEADERS, RequestError, clientKey, isAllowedOrigin, readJsonBody } from './security';
+import { modelPrompt, normalizeCoachRequest, rulesResponse } from './coach.ts';
+import { extractLearnerProfile, nextProfileQuestion } from './profile.ts';
+import { verifyCoachAnswer } from './guardrail.ts';
+import { checkCoachRateLimit, takeModelBudget } from './rate-limit.ts';
+import { askConfiguredModel, modelBudgetPerMinute, modelEnabled } from './providers.ts';
+import { API_HEADERS, RequestError, clientKey, isAllowedOrigin, readJsonBody } from './security.ts';
 
 const env = () => process.env as Record<string, string | undefined>;
 

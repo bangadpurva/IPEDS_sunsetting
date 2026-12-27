@@ -8,7 +8,7 @@ def program(field, award, jobs=None, growth=8):
         "cip2_name": field,
         "awlevel_name": award,
         "sunset_label": "Growth/Stable",
-        "alignment": "Strong",
+        "alignment": "In step",
         "program_net_pct_change": 5,
         "bls_growth_by_degree": growth,
         "bls_annual_openings_mapped": 10000,

@@ -152,10 +152,11 @@ def score_program(program: dict, profile: StudentProfile) -> float:
     elif risk_label == "Growth/Stable":
         score += 8.0
 
-    if alignment == "Misaligned":
-        score -= 12.0
-    elif alignment in {"Strong", "Moderate"}:
-        score += 8.0
+    # Alignment is descriptive, so it nudges the score only a little.
+    if alignment == "In step":
+        score += 4.0
+    elif alignment == "Programs growing faster than jobs":
+        score -= 4.0
 
     if profile.career_priority == "demand":
         score += min(max(bls_growth, -10.0), 30.0) * 0.6
@@ -167,11 +168,11 @@ def score_program(program: dict, profile: StudentProfile) -> float:
 
 def advisor_reason(program: dict) -> str:
     risk = program.get("sunset_label") or "Unlabeled"
-    alignment = program.get("alignment") or "Insufficient alignment data"
+    alignment = program.get("alignment") or "Not enough data"
     net = program.get("program_net_pct_change")
     bls = program.get("bls_growth_by_degree") or program.get("bls_occupational_growth")
 
-    parts = [f"{risk} program trend", f"{alignment} labor-market alignment"]
+    parts = [f"{risk} program trend", f"program and job trends: {alignment.lower()}"]
     if net is not None:
         parts.append(f"{float(net):+.1f}% completions change")
     if bls is not None:

@@ -9,10 +9,11 @@
     "dev": "vinext dev",
     "build": "vinext build",
     "start": "vinext start",
-    "test": "node --experimental-strip-types --test app/explore/location.test.ts app/api/coach/coach.test.ts app/api/coach/agent.test.ts app/api/coach/hardening.test.ts evals/coach-eval.test.ts",
+    "test": "node --experimental-strip-types --test app/explore/location.test.ts app/api/coach/coach.test.ts app/api/coach/agent.test.ts app/api/coach/hardening.test.ts app/api/coach/route.test.ts evals/coach-eval.test.ts",
     "eval:coach": "node --experimental-strip-types evals/coach-eval.ts",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "eval:coach-live": "node --experimental-strip-types evals/coach-live.ts"
   },
   "dependencies": {
     "next": "^16.5.3",

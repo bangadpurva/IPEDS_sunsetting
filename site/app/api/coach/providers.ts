@@ -42,12 +42,16 @@ async function callProvider(name: ProviderName, prompt: Prompt, env: Env): Promi
     const data = await response.json() as ModelResponse;
     return data?.message?.content || '';
   }
-  const isHf = name === 'huggingface';
-  const base = isHf ? 'https://router.huggingface.co/v1' : (env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/$/, '');
-  const token = isHf ? env.HF_TOKEN : env.OPENAI_API_KEY;
-  const model = isHf ? (env.HF_MODEL || 'openai/gpt-oss-120b:fastest') : (env.OPENAI_MODEL || 'gpt-5-mini');
-  const response = await fetch(`${base}/responses`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: JSON.stringify({ model, input: messages, max_output_tokens: MAX_OUTPUT_TOKENS }), signal });
-  if (!response.ok) throw new Error(`${name}_http_${response.status}`);
+  if (name === 'huggingface') {
+    // Hugging Face's router speaks the OpenAI chat-completions format.
+    const response = await fetch('https://router.huggingface.co/v1/chat/completions', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${env.HF_TOKEN}` }, body: JSON.stringify({ model: env.HF_MODEL || 'openai/gpt-oss-120b:fastest', messages, max_tokens: MAX_OUTPUT_TOKENS, temperature: 0.2 }), signal });
+    if (!response.ok) throw new Error(`huggingface_http_${response.status}`);
+    const data = await response.json() as { choices?: Array<{ message?: { content?: string } }> };
+    return data.choices?.[0]?.message?.content || '';
+  }
+  const base = (env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/$/, '');
+  const response = await fetch(`${base}/responses`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${env.OPENAI_API_KEY}` }, body: JSON.stringify({ model: env.OPENAI_MODEL || 'gpt-5-mini', input: messages, max_output_tokens: MAX_OUTPUT_TOKENS }), signal });
+  if (!response.ok) throw new Error(`openai_http_${response.status}`);
   return extractResponseText(await response.json() as ModelResponse);
 }
 
