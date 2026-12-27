@@ -263,10 +263,10 @@ test('graduate earnings from College Scorecard appear when outcome data is prese
 test('a school with several programs in a field shows the range of graduate earnings', async ({ page }) => {
   const bySchool: Record<string, Array<{ credential: string; median_earnings_1yr: number; median_debt: number }>> = {};
   for (const i of institutions) {
-    bySchool[`${i.unitid}|${Number(i.cip2)}`] = [
+    (bySchool[`${i.unitid}|${Number(i.cip2)}`] ??= []).push(
       { credential: i.awlevel_name, median_earnings_1yr: 41000, median_debt: 12000 },
       { credential: i.awlevel_name, median_earnings_1yr: 52000, median_debt: 18000 },
-    ];
+    );
   }
   await page.route('**/data/outcomes.json', route => route.fulfill({ json: { by_field: { x: { median_earnings_1yr: 1, median_debt: 1, programs_reporting: 1 } }, by_school: bySchool } }));
   await startExploring(page, 'health');
