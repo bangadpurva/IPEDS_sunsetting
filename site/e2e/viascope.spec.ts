@@ -64,7 +64,10 @@ test('every link on every page works', async ({ page, request }, info) => {
     }
   }
   for (const [href, status] of seen) console.log(`LINK ${status} ${href}`);
-  const broken = [...seen].filter(([, status]) => status === 0 || status >= 400);
+  // bls.gov and collegescorecard.ed.gov refuse automated requests with 403; those pages
+  // were checked by hand on 2026-12-27. Any other 4xx/5xx or network failure is a broken link.
+  const botBlocked = new Set(['www.bls.gov', 'collegescorecard.ed.gov']);
+  const broken = [...seen].filter(([href, status]) => status === 0 || (status >= 400 && !(status === 403 && botBlocked.has(new URL(href).hostname))));
   expect(broken).toEqual([]);
 });
 
@@ -76,6 +79,13 @@ test('home search takes a learner to matching fields', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toContainText('nursing');
   await expect(page.locator('.field-row .path-name b').first()).toContainText(/Health/);
 });
+
+for (const [goal, expected] of [['nursing', 'Health Professions'], ['biology', 'Biological & Biomedical Sciences'], ['software', 'Computer & Information Sciences'], ['teaching', 'Education'], ['welding', 'Precision Production']]) {
+  test(`typing "${goal}" puts ${expected} first`, async ({ page }) => {
+    await startExploring(page, goal);
+    await expect(page.locator('.field-row .path-name b').first()).toHaveText(expected);
+  });
+}
 
 test('field results show the same numbers as the source data', async ({ page }) => {
   await startExploring(page, 'computer');
@@ -117,7 +127,7 @@ test('explorer controls: work style, evidence, shortlist, comparison and export'
   expect(text).toContain('Projected job growth');
   expect(text).not.toMatch(/Not available%|\d\.\d{3,}%/);
 
-  await page.getByRole('button', { name: /Remove .*,/ }).first().click();
+  await page.getByRole('button', { name: 'Remove from shortlist' }).first().click();
   await expect(page.getByLabel('Your shortlist')).toContainText('2 of 3 routes');
 
   await page.getByRole('button', { name: 'Clear all answers' }).click();
