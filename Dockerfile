@@ -9,7 +9,10 @@ WORKDIR /app
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
-RUN python -B app/build_student_data.py
+RUN python -B app/build_student_data.py \
+    && useradd --system --uid 10001 --home-dir /app viascope \
+    && chown -R viascope /app/web/data
+USER viascope
 
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \

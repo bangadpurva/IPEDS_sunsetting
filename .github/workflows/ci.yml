@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, codex/publishable-website]
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt pytest pip-audit
+      - name: Tests
+        run: python -m pytest -q tests
+      - name: Dependency audit
+        # CVE-2026-137940 is in Pillow, pulled in by matplotlib for offline research
+        # charts only; the web server never opens images. No fixed Pillow version existed
+        # on 2026-12-27. Remove this ignore once one is released.
+        run: pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940
+
+  site:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.13"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - name: Tests
+        run: npm test
+      - name: Coach evaluation
+        run: npm run eval:coach
+      - name: Lint
+        run: npm run lint
+      - name: Production build
+        run: npm run build
+      - name: Dependency audit
+        run: npm audit --audit-level=high --omit=dev
+
+  browser:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.13"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: End-to-end tests (desktop and phone)
+        run: npm run test:e2e
+      - name: Upload screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-test-results
+          path: |
+            site/test-results
+            site/playwright-report
+          retention-days: 30

@@ -16,6 +16,8 @@ from .research_engine import ROOT
 
 BASE_URL = "https://api.data.gov/ed/collegescorecard/v1/schools.json"
 DEFAULT_CACHE = ROOT / "data_cache" / "college_scorecard.json"
+# Tracked snapshot so a fresh clone rebuilds the site with cost data instead of silently dropping it.
+SNAPSHOT = ROOT / "data_snapshots" / "college_scorecard.json"
 FIELDS = (
     "id",
     "school.name",
@@ -106,10 +108,11 @@ def sync_scorecard_cache(
     return output_path
 
 
-def load_scorecard_cache(path: Path = DEFAULT_CACHE) -> dict[str, Any]:
-    if not path.exists():
-        return {"source": BASE_URL, "retrieved_at": None, "institutions": []}
-    return json.loads(path.read_text(encoding="utf-8"))
+def load_scorecard_cache(path: Path = DEFAULT_CACHE, snapshot: Path = SNAPSHOT) -> dict[str, Any]:
+    for candidate in (path, snapshot):
+        if candidate.exists():
+            return json.loads(candidate.read_text(encoding="utf-8"))
+    return {"source": BASE_URL, "retrieved_at": None, "institutions": []}
 
 
 def main() -> None:
