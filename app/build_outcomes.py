@@ -9,7 +9,7 @@ earnings of graduates one year after completing and their median debt. This scri
 
 Usage:
     python app/build_outcomes.py --csv Most-Recent-Cohorts-Field-of-Study.csv
-    python app/build_outcomes.py --download        # finds the file on collegescorecard.ed.gov
+    python app/build_outcomes.py --url <download link>   # the "Most Recent Data by Field of Study" zip
 """
 from __future__ import annotations
 
