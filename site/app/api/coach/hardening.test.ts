@@ -80,10 +80,12 @@ test('a failing provider falls through to the next one and errors stay generic',
   globalThis.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
     calls.push(String(url));
     if (String(url).includes('127.0.0.1')) throw new TypeError('connect ECONNREFUSED 127.0.0.1:11434');
+    assert.match(String(url), /router\.huggingface\.co\/v1\/chat\/completions$/);
     const body = JSON.parse(String(init?.body));
-    assert.equal(body.input[0].role, 'system');
-    assert.equal(body.input[1].role, 'user');
-    return Response.json({ output_text: 'Health looks steady.' });
+    assert.equal(body.messages[0].role, 'system');
+    assert.equal(body.messages[1].role, 'user');
+    assert.equal(body.max_tokens, 400);
+    return Response.json({ choices: [{ message: { content: 'Health looks steady.' } }] });
   }) as typeof fetch;
   try {
     const result = await askConfiguredModel({ instructions: 'rules', input: '<learner_data>{}</learner_data>' }, { OLLAMA_BASE_URL: 'http://127.0.0.1:11434', HF_TOKEN: 'token' });

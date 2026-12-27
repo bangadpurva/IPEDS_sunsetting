@@ -6,6 +6,7 @@ from typing import Any
 
 import pandas as pd
 
+from .alignment import alignment as annualized_alignment
 from .onet import load_onet_cache, onet_soc
 from .research_engine import (
     ROOT,
@@ -113,7 +114,6 @@ def load_student_dataset(
             "BLS_Growth_by_Degree": "bls_growth_by_degree",
             "BLS_Annual_Openings_Mapped": "bls_annual_openings_mapped",
             "Gap_Program_minus_BLS": "gap_program_minus_bls",
-            "Cohens_d": "cohens_d",
             "Alignment": "alignment",
         }
     )
@@ -133,8 +133,6 @@ def load_student_dataset(
                 "bls_growth_by_degree",
                 "bls_annual_openings_mapped",
                 "gap_program_minus_bls",
-                "cohens_d",
-                "alignment",
             ]
         ],
         on=["cip2", "awlevel"],
@@ -144,6 +142,10 @@ def load_student_dataset(
         on="cip2",
         how="left",
     )
+
+    # Recompute alignment from the two growth figures so every build uses the same
+    # annualized comparison, whatever version of the research workbook is on disk.
+    apply_alignment(merged)
 
     designations = _occupation_designations(bls_path)
     merged["job_designations"] = merged["cip2"].astype(str).str.zfill(2).map(lambda cip2: designations.get(cip2, []))
@@ -171,6 +173,16 @@ def load_student_dataset(
         "mismatches": _records(mismatches),
         "lag_analysis": _records(lag),
     }
+
+
+def apply_alignment(frame: pd.DataFrame) -> pd.DataFrame:
+    rows = [
+        annualized_alignment(program, jobs)
+        for program, jobs in zip(frame["program_net_pct_change"], frame["bls_growth_by_degree"])
+    ]
+    for key in ("program_annual_pct", "jobs_annual_pct", "annual_gap_points", "alignment"):
+        frame[key] = [row[key] for row in rows]
+    return frame
 
 
 def export_json(

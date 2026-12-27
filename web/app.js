@@ -163,8 +163,8 @@ function scoreProgram(program) {
   if (program.sunset_label === "High Risk") score -= risk === "adventurous" ? 10 : 24;
   if (program.sunset_label === "Moderate") score -= risk === "cautious" ? 10 : 5;
   if (program.sunset_label === "Growth/Stable") score += 8;
-  if (program.alignment === "Misaligned") score -= 12;
-  if (["Strong", "Moderate"].includes(program.alignment)) score += 8;
+  if (program.alignment === "In step") score += 4;
+  if (program.alignment === "Programs growing faster than jobs") score -= 4;
   if (priority === "demand") score += Math.min(Math.max(bls, -10), 30) * 0.6;
   if (priority === "stability") score += Math.min(Math.max(net, -20), 20) * 0.4;
 
@@ -502,7 +502,7 @@ function populateJobFilters() {
 }
 
 function alignmentRank(value) {
-  return { Strong: 4, Moderate: 3, Weak: 2, Misaligned: 1 }[value] || 0;
+  return { "In step": 3, "Programs growing slower than jobs": 2, "Programs growing faster than jobs": 1 }[value] || 0;
 }
 
 function renderJobSignals() {

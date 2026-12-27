@@ -224,3 +224,11 @@ test('unknown pages return a helpful 404', async ({ page }) => {
   expect(response?.status()).toBe(404);
   await expect(page.locator('body')).toContainText(/not found|404/i);
 });
+
+test('program and job direction uses the annualized comparison', async ({ page }) => {
+  await startExploring(page, 'nursing');
+  await page.getByRole('button', { name: 'Why this field?' }).first().click();
+  const direction = page.locator('dt', { hasText: 'Program and job direction' }).locator('xpath=following-sibling::dd');
+  await expect(direction).toContainText(/In step|growing faster than jobs|growing slower than jobs|Not enough data/);
+  await expect(direction).not.toContainText(/Misaligned|Strong|Moderate|Weak/);
+});

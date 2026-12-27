@@ -51,9 +51,9 @@ The framework is fully reproducible from publicly available federal data and is 
 | Which programs are structurally declining? | Composite 3-metric sunset risk classifier |
 | How severe is the decline relative to the portfolio? | Weighted winsorized z-score threshold model |
 | Is program supply trending with occupational demand? | Pearson and Spearman correlation (CIP2 level) |
-| What is the gap at the credential level? | Cohen's d degree-level alignment scoring |
+| What is the gap at the credential level? | Annualized growth gap (program vs. projected jobs, percentage points per year) |
 | Which programs are anomalous outliers? | Weighted least-squares residual detection |
-| Do institutions respond to labor market signals? | Cross-lagged correlation at 0, 12, 24, 36 months |
+| Do institutions respond to labor market signals? | Same-year and one-year-lag correlation, labeled only with five or more yearly points |
 
 ---
 
@@ -138,9 +138,9 @@ Stage 3: Sunset Risk Classification
 
 Stage 4: BLS Alignment Analysis (4 steps)
   Step 1 — CIP2-level Pearson + Spearman correlation
-  Step 2 — CIP2 x AWLEVEL Cohen's d degree-level alignment
+  Step 2 — CIP2 x AWLEVEL annualized growth gap
   Step 3 — Weighted least-squares residual mismatch detection
-  Step 4 — Cross-lagged correlation at 0, 12, 24, 36 months (OEWS)
+  Step 4 — Same-year and one-year-lag correlation (OEWS), no best-lag selection
 
 Stage 5: Output
   Write structured Excel workbook (6 sheets)
@@ -179,19 +179,24 @@ Applied at CIP2 level to assess directional alignment between program net change
 - Pearson r = **-0.1206** (p = 0.497) — weak, non-significant
 - Spearman rho = **0.1285** (p = 0.469) — weak, non-significant
 
-### 4. Cohen's d Degree-Level Alignment
+### 4. Annualized Growth Gap (Degree-Level Alignment)
+
+IPEDS gives a 5-year change in completions (2019–2024) and BLS a 10-year projected change in employment (2024–2034). Both are converted to an average annual rate before comparing them:
 
 ```python
-cohens_d = abs(gap) / sqrt(mean(prog_var, bls_var))
-# gap = program_net_pct - bls_growth_by_degree_bucket
+program_rate = ((1 + program_net_pct / 100) ** (1 / 5) - 1) * 100
+jobs_rate = ((1 + bls_growth_pct / 100) ** (1 / 10) - 1) * 100
+annual_gap_points = program_rate - jobs_rate
 ```
 
-| Cohen's d | Alignment Classification |
+| Annual gap | Label |
 |---|---|
-| < 0.2 | Strong |
-| 0.2 - 0.5 | Moderate |
-| 0.5 - 0.8 | Weak |
-| >= 0.8 | Misaligned |
+| within ±2 points per year | In step |
+| +2 points or more | Programs growing faster than jobs |
+| −2 points or less | Programs growing slower than jobs |
+| either rate missing | Not enough data |
+
+This replaces an earlier "Cohen's d" that divided the raw gap between a 5-year and a 10-year change by a pooled standard deviation. That quantity mixed time horizons and is not a Cohen's d (which compares two group means), so its Strong/Moderate/Weak/Misaligned labels are retired. The shared implementation lives in `app/ipeds_connect/alignment.py`.
 
 ### 5. Weighted Least-Squares Residual Detection
 
@@ -204,7 +209,7 @@ studentized = (y - model.predict()) / residuals.std(ddof=1)
 Model R-squared = **0.007** — confirming near-zero aggregate fit. Outliers are genuine anomalies, not noise around a trend.
 
 ### 6. Cross-Lagged Correlation
-IPEDS year-over-year completion changes cross-correlated against OEWS employment changes at lags of 0, 12, 24, and 36 months. Best lag selected by maximum absolute Pearson r.
+IPEDS year-over-year completion changes are correlated with OEWS employment changes in the same year and with a one-year lag. Each field has at most five yearly changes, so a label is assigned only from the same-year correlation with five points and p < 0.05; otherwise it reads "Not enough years to tell". The earlier version tested lags up to 36 months and kept whichever had the largest |r|; with three or four points per lag that selection produces near-perfect correlations by chance (for example r = 0.999 from three points), so those results are withdrawn.
 
 ---
 
@@ -216,12 +221,9 @@ IPEDS year-over-year completion changes cross-correlated against OEWS employment
 | CIP2 x AWLEVEL combinations | 345 |
 | High or Moderate risk combinations | 44 (12.8%) |
 | Aggregate Pearson r (program vs BLS demand) | -0.12 (non-significant) |
-| Engineering Bachelor's gap | -17.7 pp (supply down 8%, demand up 9.7%) |
-| Public Admin Bachelor's gap | -22.4 pp (largest misalignment) |
+| Engineering and Public Admin Bachelor's gaps | Earlier values subtracted a 10-year projection from a 5-year change; see the annualized gap in `CIP2_AWLEVEL_BLS` after a rerun. |
 | Precision Production growth vs BLS outlook | +641% vs -3.5% (strongest over-supply anomaly) |
-| Health Professions lag correlation | r = 0.999 at 24 months |
-| Business lag correlation | r = 0.999 at 24 months |
-| Education lag correlation | r = -0.96 at 12 months (p = 0.041, only significant result) |
+| Lag correlations | Withdrawn: earlier values came from 3–4 yearly points with best-lag selection. Rerun the pipeline for the corrected same-year results. |
 
 ---
 
@@ -367,9 +369,9 @@ Running the pipeline generates the following files in `data_ipeds_bls/`:
 | `Dictionary` | Column definitions and metadata |
 | `BLS_Projections_Raw` | Raw BLS occupational projection data (832 SOC rows) |
 | `CIP2_BLS` | CIP2-level Pearson and Spearman correlation results |
-| `CIP2_AWLEVEL_BLS` | Cohen's d degree-level alignment per CIP2 x AWLEVEL |
+| `CIP2_AWLEVEL_BLS` | Annualized growth gap and alignment label per CIP2 x AWLEVEL |
 | `Mismatches` | WLS residual mismatch flags and studentized residuals |
-| `Lag_Analysis` | Cross-lagged correlation results at 0, 12, 24, 36 months |
+| `Lag_Analysis` | Same-year and one-year-lag correlations with point counts |
 
 ---
 

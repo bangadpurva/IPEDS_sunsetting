@@ -43,6 +43,10 @@ jobs:
         run: npm test
       - name: Coach evaluation
         run: npm run eval:coach
+      - name: Live AI Coach evaluation (runs only when the HF_TOKEN secret is set)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: npm run eval:coach-live
       - name: Lint
         run: npm run lint
       - name: Production build

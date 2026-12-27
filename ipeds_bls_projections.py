@@ -13,6 +13,8 @@ import requests
 import statsmodels.api as sm
 from scipy.stats import pearsonr, spearmanr
 
+from app.ipeds_connect.alignment import MIN_LAG_POINTS, alignment as annualized_alignment, lag_label
+
 warnings.filterwarnings("ignore", category=RuntimeWarning)
 
 # ============================================================
@@ -683,21 +685,11 @@ def correlate_cip_awlevel_to_bls(
         program_net = r[NET_CHANGE_COL]
         gap = program_net - bls_growth if pd.notna(program_net) and pd.notna(bls_growth) else np.nan
 
-        prog_sd = pd.to_numeric(pd.Series(r[yoy_pct_cols]), errors="coerce").std()
-        bls_sd = pd.to_numeric(sub_soc["BLS_Projected_Pct_Change"], errors="coerce").std()
-        denom = np.sqrt(np.nanmean([prog_sd ** 2, bls_sd ** 2])) if not (pd.isna(prog_sd) and pd.isna(bls_sd)) else np.nan
-        cohens_d = abs(gap) / denom if pd.notna(gap) and pd.notna(denom) and denom > 0 else np.nan
-
-        if pd.isna(cohens_d):
-            alignment = "Insufficient data"
-        elif cohens_d < 0.2:
-            alignment = "Strong"
-        elif cohens_d < 0.5:
-            alignment = "Moderate"
-        elif cohens_d < 0.8:
-            alignment = "Weak"
-        else:
-            alignment = "Misaligned"
+        # Compare like with like: both changes as average annual rates (5-year IPEDS
+        # window vs 10-year BLS projection). This replaces an earlier "Cohen's d" that
+        # divided a raw gap across different time horizons by a pooled SD.
+        aligned = annualized_alignment(program_net, bls_growth, END_YEAR - START_YEAR, 10)
+        alignment = aligned["alignment"]
 
         rows.append(
             {
@@ -711,7 +703,9 @@ def correlate_cip_awlevel_to_bls(
                 "BLS_Base_Employment_Mapped": bls_base_emp,
                 "BLS_Annual_Openings_Mapped": bls_openings,
                 "Gap_Program_minus_BLS": gap,
-                "Cohens_d": cohens_d,
+                "Program_Annual_Pct": aligned["program_annual_pct"],
+                "BLS_Annual_Pct": aligned["jobs_annual_pct"],
+                "Annual_Gap_Points": aligned["annual_gap_points"],
                 "Alignment": alignment,
             }
         )
@@ -802,7 +796,7 @@ def analyze_lag_time(
     wide: pd.DataFrame,
     oews_hist: pd.DataFrame,
     cip2_to_soc_mapping: Dict[str, List[str]],
-    max_lag_years: int = 3,
+    max_lag_years: int = 1,
 ) -> pd.DataFrame:
     map_df = expand_cip2_soc_map(cip2_to_soc_mapping)
     if map_df.empty:
@@ -853,7 +847,10 @@ def analyze_lag_time(
         if g_oews.empty:
             continue
 
-        best = None
+        # Report fixed lags instead of picking whichever lag has the largest |r|:
+        # with at most five yearly changes per field, choosing the best of several
+        # correlations mostly finds noise.
+        lag_stats = {}
         for lag in range(0, max_lag_years + 1):
             tmp = g_prog.copy()
             tmp["OEWS_YEAR"] = tmp["YEAR"] - lag
@@ -862,60 +859,37 @@ def analyze_lag_time(
                 on="OEWS_YEAR",
                 how="left",
             ).dropna(subset=["IPEDS_YoY_Pct", "OEWS_YoY_Pct"])
-
-            if len(merged_lag) < 3:
-                continue
-
-            r, p = pearsonr(merged_lag["IPEDS_YoY_Pct"], merged_lag["OEWS_YoY_Pct"])
-            if best is None or abs(r) > abs(best["Lag_Correlation_Strength"]):
-                best = {
-                    "Lag_Months": lag * 12,
-                    "Lag_Correlation_Strength": r,
-                    "Lag_p_value": p,
-                    "N_Overlap": len(merged_lag),
-                    RECENT_CHANGE_COL: merged_lag.loc[
-                        merged_lag["YEAR"] == END_YEAR, "IPEDS_YoY_Pct"
-                    ].mean(),
-                    "Lagged_BLS_Growth": merged_lag.loc[
-                        merged_lag["YEAR"] == END_YEAR, "OEWS_YoY_Pct"
-                    ].mean(),
-                }
-
-        if best is None:
-            out_rows.append(
-                {
-                    "CIP2": cip2,
-                    "CIP2_Name": g_prog["CIP2_Name"].iloc[0],
-                    RECENT_CHANGE_COL: np.nan,
-                    "Lagged_BLS_Growth": np.nan,
-                    "Estimated_Lag_Response": "Insufficient data",
-                    "Lag_Months": np.nan,
-                    "Lag_Correlation_Strength": np.nan,
-                    "Lag_p_value": np.nan,
-                    "N_Overlap": 0,
-                }
-            )
-        else:
-            if abs(best["Lag_Correlation_Strength"]) >= 0.6 and best["Lag_p_value"] < 0.05:
-                response = "Responsive"
-            elif abs(best["Lag_Correlation_Strength"]) >= 0.3:
-                response = "Partially Responsive"
+            n = len(merged_lag)
+            if n >= 3:
+                r, p = pearsonr(merged_lag["IPEDS_YoY_Pct"], merged_lag["OEWS_YoY_Pct"])
             else:
-                response = "Weak/Delayed"
+                r = p = np.nan
+            lag_stats[lag] = {
+                "r": r,
+                "p": p,
+                "n": n,
+                "recent": merged_lag.loc[merged_lag["YEAR"] == END_YEAR, "IPEDS_YoY_Pct"].mean() if n else np.nan,
+                "lagged": merged_lag.loc[merged_lag["YEAR"] == END_YEAR, "OEWS_YoY_Pct"].mean() if n else np.nan,
+            }
 
-            out_rows.append(
-                {
-                    "CIP2": cip2,
-                    "CIP2_Name": g_prog["CIP2_Name"].iloc[0],
-                    RECENT_CHANGE_COL: best[RECENT_CHANGE_COL],
-                    "Lagged_BLS_Growth": best["Lagged_BLS_Growth"],
-                    "Estimated_Lag_Response": response,
-                    "Lag_Months": best["Lag_Months"],
-                    "Lag_Correlation_Strength": best["Lag_Correlation_Strength"],
-                    "Lag_p_value": best["Lag_p_value"],
-                    "N_Overlap": best["N_Overlap"],
-                }
-            )
+        same_year = lag_stats.get(0, {"r": np.nan, "p": np.nan, "n": 0, "recent": np.nan, "lagged": np.nan})
+        row = {
+            "CIP2": cip2,
+            "CIP2_Name": g_prog["CIP2_Name"].iloc[0],
+            RECENT_CHANGE_COL: same_year["recent"],
+            "Lagged_BLS_Growth": same_year["lagged"],
+            "Estimated_Lag_Response": lag_label(same_year["r"], same_year["p"], same_year["n"]),
+            "Lag_Months": 0,
+            "Lag_Correlation_Strength": same_year["r"],
+            "Lag_p_value": same_year["p"],
+            "N_Overlap": same_year["n"],
+            "Min_Points_For_Label": MIN_LAG_POINTS,
+        }
+        for lag, stats in lag_stats.items():
+            row[f"Lag{lag}_r"] = stats["r"]
+            row[f"Lag{lag}_p"] = stats["p"]
+            row[f"Lag{lag}_n"] = stats["n"]
+        out_rows.append(row)
 
     return pd.DataFrame(out_rows)
 
@@ -997,19 +971,20 @@ def _create_bls_visualizations(
 
     if not cip_awlevel_bls_corr.empty:
         heat = cip_awlevel_bls_corr.pivot_table(
-            index="CIP2_Name", columns="AWLEVEL_Name", values="Cohens_d", aggfunc="median"
+            index="CIP2_Name", columns="AWLEVEL_Name", values="Annual_Gap_Points", aggfunc="median"
         )
         if not heat.empty:
             plt.figure(figsize=(14, 10))
-            plt.imshow(heat.fillna(0).values, aspect="auto")
-            plt.colorbar(label="Cohen's d")
-            plt.title("CIP2 × Degree Level Misalignment Heatmap")
+            limit = float(np.nanmax(np.abs(heat.values))) if np.isfinite(heat.values).any() else 1.0
+            plt.imshow(heat.values, aspect="auto", cmap="RdBu_r", vmin=-limit, vmax=limit)
+            plt.colorbar(label="Program minus job growth, percentage points per year")
+            plt.title("CIP2 × Degree Level Annualized Growth Gap")
             plt.xlabel("Degree Level")
             plt.ylabel("CIP2")
             plt.xticks(range(len(heat.columns)), heat.columns, rotation=90)
             plt.yticks(range(len(heat.index)), heat.index)
             plt.tight_layout()
-            plt.savefig(out_dir / "bls_cohens_d_heatmap.png", dpi=300)
+            plt.savefig(out_dir / "bls_annual_gap_heatmap.png", dpi=300)
             plt.close()
 
     if not lag_analysis.empty:
@@ -1311,7 +1286,7 @@ def main():
                     "Program_Net_Pct_Change",
                     "BLS_Growth_by_Degree",
                     "Gap_Program_minus_BLS",
-                    "Cohens_d",
+                    "Annual_Gap_Points",
                     "Alignment",
                 ]
             ].to_string(index=False)
