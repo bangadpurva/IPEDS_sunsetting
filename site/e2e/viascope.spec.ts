@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 
 type Program = { cip2: number; cip2_name: string; awlevel_name: string; bls_occupational_growth: number | null; bls_annual_openings_mapped: number | null };
 const programs: Program[] = JSON.parse(readFileSync(new URL('../public/data/programs.json', import.meta.url), 'utf8')).programs;
-const institutions = JSON.parse(readFileSync(new URL('../public/data/dimensions.json', import.meta.url), 'utf8')).institutions as Array<{ unitid: number; cip2: number | string; awlevel_name: string }>;
+const institutions = JSON.parse(readFileSync(new URL('../public/data/dimensions.json', import.meta.url), 'utf8')).institution_trends as Array<{ unitid: number | string; cip2: number | string; awlevel_name: string }>;
 const occupations = JSON.parse(readFileSync(new URL('../public/data/occupations.json', import.meta.url), 'utf8')).by_cip2 as Record<string, Array<{ title: string; median_wage: number | null; growth: number | null }>>;
 const pct = (v: number | null) => (v == null ? 'Not available' : `${v > 0 ? '+' : ''}${v.toFixed(1)}%`);
 const usd = (v: number | null) => (v == null ? 'Not available' : new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(v));
