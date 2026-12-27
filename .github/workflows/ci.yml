@@ -21,7 +21,10 @@ jobs:
       - name: Tests
         run: python -m pytest -q tests
       - name: Dependency audit
-        run: pip-audit -r requirements.txt
+        # CVE-2026-137940 is in Pillow, pulled in by matplotlib for offline research
+        # charts only; the web server never opens images. No fixed Pillow version existed
+        # on 2026-12-27. Remove this ignore once one is released.
+        run: pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940
 
   site:
     runs-on: ubuntu-latest
