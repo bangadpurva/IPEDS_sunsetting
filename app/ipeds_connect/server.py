@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+import ipaddress
 import json
+import logging
 import os
 import hmac
+import re
 import threading
 import time
 import uuid
@@ -35,10 +38,40 @@ CHAT_LOCK = threading.Lock()
 CHAT_SESSIONS: dict[str, list[str]] = {}
 CHAT_REQUESTS: dict[str, deque[float]] = defaultdict(deque)
 MAX_CHAT_SESSIONS = 1000
+MAX_TRACKED_CLIENTS = 5000
+MAX_PROMPT_CHARS = 2000
+CHAT_LIMIT_PER_MINUTE = 30
+SESSION_ID_RE = re.compile(r"^[0-9a-f]{32}$")
+LOGGER = logging.getLogger("viascope")
+
+SECURITY_HEADERS = {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(self)",
+    "Cross-Origin-Opener-Policy": "same-origin",
+}
 
 
 def _admin_enabled() -> bool:
     return os.getenv("ENABLE_ADMIN_ENDPOINTS", "0").lower() in {"1", "true", "yes"}
+
+
+def _trust_proxy() -> bool:
+    return os.getenv("TRUST_PROXY", "0").lower() in {"1", "true", "yes"}
+
+
+def _is_loopback(address: str) -> bool:
+    try:
+        return ipaddress.ip_address(address).is_loopback
+    except ValueError:
+        return False
+
+
+def valid_session_id(value: object) -> str | None:
+    """Accept only server-issued session ids so callers cannot pick or probe other sessions."""
+    text = str(value or "")
+    return text if SESSION_ID_RE.fullmatch(text) else None
 
 
 def match_institutions(institutions: list[dict], profile: dict, limit: int = 8) -> list[dict]:
@@ -170,8 +203,9 @@ class StudentPathwayHandler(SimpleHTTPRequestHandler):
                         "research_pipeline_ran": run_pipeline,
                     }
                 )
-            except Exception as exc:
-                self._json({"ok": False, "error": str(exc), "research_pipeline_ran": run_pipeline}, status=500)
+            except Exception:
+                LOGGER.exception("Data refresh failed")
+                self._json({"ok": False, "error": "Refresh failed; see server logs.", "research_pipeline_ran": run_pipeline}, status=500)
             return
         if parsed.path == "/api/run-research":
             if not self._admin_allowed():
@@ -185,6 +219,8 @@ class StudentPathwayHandler(SimpleHTTPRequestHandler):
             self._json({"ok": True, "already_running": False, "job": _job_snapshot()})
             return
         if parsed.path == "/api/run-status":
+            if not self._admin_allowed():
+                return
             self._json({"ok": True, "job": _job_snapshot()})
             return
         if parsed.path == "/api/research":
@@ -217,7 +253,13 @@ class StudentPathwayHandler(SimpleHTTPRequestHandler):
             export_json(DATA_PATH)
         dataset = json.loads(DATA_PATH.read_text(encoding="utf-8"))
         params = parse_qs(query)
-        prompt = params.get("prompt", [""])[0]
+        if not self._chat_rate_allowed():
+            self._json({"ok": False, "error": "Too many requests; try again shortly."}, status=429)
+            return
+        prompt = params.get("prompt", [""])[0].strip()[:MAX_PROMPT_CHARS]
+        if not prompt:
+            self._json({"ok": False, "error": "Prompt is required"}, status=400)
+            return
         self._json(coach_with_optional_llm(dataset["programs"], prompt))
 
     def _chat(self):
@@ -230,19 +272,21 @@ class StudentPathwayHandler(SimpleHTTPRequestHandler):
                 self._json({"ok": False, "error": "Invalid request size"}, status=400)
                 return
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
-        except (ValueError, json.JSONDecodeError):
+            if not isinstance(payload, dict):
+                raise ValueError("JSON object required")
+        except (ValueError, UnicodeDecodeError):
             self._json({"ok": False, "error": "Invalid JSON"}, status=400)
             return
-        prompt = str(payload.get("prompt", "")).strip()
+        prompt = str(payload.get("prompt", "")).strip()[:MAX_PROMPT_CHARS]
         if not prompt:
             self._json({"ok": False, "error": "Prompt is required"}, status=400)
             return
-        session_id = str(payload.get("session_id") or uuid.uuid4().hex)
+        session_id = valid_session_id(payload.get("session_id")) or uuid.uuid4().hex
         with CHAT_LOCK:
             if session_id not in CHAT_SESSIONS and len(CHAT_SESSIONS) >= MAX_CHAT_SESSIONS:
                 CHAT_SESSIONS.pop(next(iter(CHAT_SESSIONS)))
             history = CHAT_SESSIONS.setdefault(session_id, [])
-            history.append(prompt[:4000])
+            history.append(prompt)
             del history[:-8]
             combined_prompt = "\n".join(history)
         if not DATA_PATH.exists():
@@ -255,14 +299,26 @@ class StudentPathwayHandler(SimpleHTTPRequestHandler):
         result.update({"ok": True, "session_id": session_id, "turn": len(history)})
         self._json(result)
 
+    def _client_ip(self) -> str:
+        if _trust_proxy():
+            forwarded = self.headers.get("X-Forwarded-For", "").split(",")[0].strip()
+            if forwarded:
+                return forwarded
+        return self.client_address[0]
+
     def _chat_rate_allowed(self) -> bool:
         now = time.time()
-        key = self.client_address[0]
+        key = self._client_ip()
         with CHAT_LOCK:
+            if key not in CHAT_REQUESTS and len(CHAT_REQUESTS) >= MAX_TRACKED_CLIENTS:
+                for stale in [k for k, q in CHAT_REQUESTS.items() if not q or q[-1] < now - 60]:
+                    del CHAT_REQUESTS[stale]
+                if len(CHAT_REQUESTS) >= MAX_TRACKED_CLIENTS:
+                    CHAT_REQUESTS.pop(next(iter(CHAT_REQUESTS)))
             requests = CHAT_REQUESTS[key]
             while requests and requests[0] < now - 60:
                 requests.popleft()
-            if len(requests) >= 30:
+            if len(requests) >= CHAT_LIMIT_PER_MINUTE:
                 return False
             requests.append(now)
             return True
@@ -272,10 +328,30 @@ class StudentPathwayHandler(SimpleHTTPRequestHandler):
             self._json({"ok": False, "error": "Administrative endpoints are disabled."}, status=403)
             return False
         expected = os.getenv("ADMIN_TOKEN")
-        if expected and not hmac.compare_digest(self.headers.get("X-Admin-Token", ""), expected):
+        if expected:
+            if not hmac.compare_digest(self.headers.get("X-Admin-Token", ""), expected):
+                self._json({"ok": False, "error": "Administrative token required."}, status=403)
+                return False
+            return True
+        # Without a token, administrative endpoints only answer on this machine.
+        if self.headers.get("X-Forwarded-For") or not _is_loopback(self.client_address[0]):
             self._json({"ok": False, "error": "Administrative token required."}, status=403)
             return False
         return True
+
+    def end_headers(self):
+        for name, value in SECURITY_HEADERS.items():
+            self.send_header(name, value)
+        super().end_headers()
+
+    def list_directory(self, path):
+        self.send_error(404, "Not found")
+        return None
+
+    def log_message(self, format, *args):
+        # Drop query strings so learner prompts sent to /api/agent never reach the logs.
+        args = tuple(re.sub(r"\?\S*", "", a) if isinstance(a, str) else a for a in args)
+        LOGGER.info("%s", format % args)
 
     def _json(self, payload: dict, status: int = 200):
         body = json.dumps(payload).encode("utf-8")
@@ -283,19 +359,18 @@ class StudentPathwayHandler(SimpleHTTPRequestHandler):
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
-        self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("X-Frame-Options", "DENY")
         self.end_headers()
         self.wfile.write(body)
 
 
 def main():
+    logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO").upper(), format="%(asctime)s %(levelname)s %(name)s %(message)s")
     if not DATA_PATH.exists():
         export_json(DATA_PATH)
     host = os.getenv("HOST", "127.0.0.1")
     port = int(os.getenv("PORT", "8000"))
     server = ThreadingHTTPServer((host, port), StudentPathwayHandler)
-    print(f"Serving IPEDS Student Pathways at http://{host}:{port}")
+    LOGGER.info("Serving IPEDS Student Pathways at http://%s:%s", host, port)
     server.serve_forever()
 
 
