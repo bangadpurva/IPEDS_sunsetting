@@ -248,3 +248,19 @@ test('if AI matching fails, keyword matching still works', async ({ page }) => {
   await page.waitForTimeout(1200);
   await expect(page.locator('.field-row .path-name b').first()).toHaveText('Health Professions');
 });
+
+test('graduate earnings from College Scorecard appear when outcome data is present', async ({ page }) => {
+  await page.route('**/data/outcomes.json', route => route.fulfill({ json: { by_field: { "51|Bachelor's degree": { median_earnings_1yr: 61234, median_debt: 23000, programs_reporting: 900 }, "51|Associate's degree": { median_earnings_1yr: 51234, median_debt: 15000, programs_reporting: 900 }, "51|Award < Bachelor's": { median_earnings_1yr: 31234, median_debt: 9000, programs_reporting: 900 }, "51|Master's degree": { median_earnings_1yr: 81234, median_debt: 50000, programs_reporting: 900 } }, by_school: {} } }));
+  await startExploring(page, 'nursing');
+  await page.getByRole('button', { name: 'Why this field?' }).first().click();
+  const earnings = page.locator('dt', { hasText: 'Graduates’ earnings, 1 year after' }).first().locator('xpath=following-sibling::dd');
+  await expect(earnings).toContainText(/\$[3-8]1,234/);
+});
+
+test('without outcome data the explorer still works', async ({ page }) => {
+  await page.route('**/data/outcomes.json', route => route.fulfill({ status: 404, body: '' }));
+  await startExploring(page, 'nursing');
+  await page.getByRole('button', { name: 'Why this field?' }).first().click();
+  const earnings = page.locator('dt', { hasText: 'Graduates’ earnings, 1 year after' }).first().locator('xpath=following-sibling::dd');
+  await expect(earnings).toContainText('Not available');
+});
