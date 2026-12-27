@@ -1,0 +1,509 @@
+[
+ {
+  "cip2": 1,
+  "name": "Agriculture & Related Sciences",
+  "jobs": [
+   "General and operations managers",
+   "Landscaping and groundskeeping workers",
+   "First-line supervisors of office and administrative support workers",
+   "Receptionists and information clerks",
+   "First-line supervisors of retail sales workers",
+   "Sales representatives, wholesale and manufacturing, except technical and scientific products",
+   "Medical secretaries and administrative assistants",
+   "Farmers, ranchers, and other agricultural managers"
+  ]
+ },
+ {
+  "cip2": 3,
+  "name": "Natural Resources & Conservation",
+  "jobs": [
+   "Managers, all other",
+   "Police and sheriff's patrol officers",
+   "Lifeguards, ski patrol, and other recreational protective service workers",
+   "Compliance officers",
+   "Firefighters",
+   "First-line supervisors of police and detectives",
+   "Environmental scientists and specialists, including health",
+   "First-line supervisors of farming, fishing, and forestry workers"
+  ]
+ },
+ {
+  "cip2": 4,
+  "name": "Architecture & Related Services",
+  "jobs": [
+   "Property, real estate, and community association managers",
+   "Real estate sales agents",
+   "Architectural and engineering managers",
+   "Architectural and civil drafters",
+   "Real estate brokers",
+   "Architects, except landscape and naval",
+   "Interior designers",
+   "Urban and regional planners"
+  ]
+ },
+ {
+  "cip2": 5,
+  "name": "Area, Ethnic, Cultural & Gender Studies",
+  "jobs": [
+   "Interpreters and translators",
+   "Area, ethnic, and cultural studies teachers, postsecondary"
+  ]
+ },
+ {
+  "cip2": 9,
+  "name": "Communication & Journalism",
+  "jobs": [
+   "Managers, all other",
+   "Training and development specialists",
+   "Public relations specialists",
+   "Human resources managers",
+   "Writers and authors",
+   "Producers and directors",
+   "Photographers",
+   "Fundraisers"
+  ]
+ },
+ {
+  "cip2": 10,
+  "name": "Communications Technologies",
+  "jobs": [
+   "Printing press operators",
+   "Data entry keyers",
+   "Audio and video technicians",
+   "Special effects artists and animators",
+   "Film and video editors",
+   "Media and communication workers, all other",
+   "Camera operators, television, video, and film",
+   "Prepress technicians and workers"
+  ]
+ },
+ {
+  "cip2": 11,
+  "name": "Computer & Information Sciences",
+  "jobs": [
+   "Software developers",
+   "Managers, all other",
+   "Project management specialists",
+   "Computer and information systems managers",
+   "Computer user support specialists",
+   "Computer systems analysts",
+   "Computer occupations, all other",
+   "Data scientists"
+  ]
+ },
+ {
+  "cip2": 12,
+  "name": "Personal & Culinary Services",
+  "jobs": [
+   "Cooks, restaurant",
+   "First-line supervisors of food preparation and serving workers",
+   "Bartenders",
+   "Hairdressers, hairstylists, and cosmetologists",
+   "Cooks, institution and cafeteria",
+   "Food service managers",
+   "Bakers",
+   "Manicurists and pedicurists"
+  ]
+ },
+ {
+  "cip2": 13,
+  "name": "Education",
+  "jobs": [
+   "Management analysts",
+   "Elementary school teachers, except special education",
+   "Exercise trainers and group fitness instructors",
+   "Secondary school teachers, except special and career/technical education",
+   "Preschool teachers, except special education",
+   "Self-enrichment teachers",
+   "Training and development specialists",
+   "Coaches and scouts"
+  ]
+ },
+ {
+  "cip2": 14,
+  "name": "Engineering",
+  "jobs": [
+   "Software developers",
+   "Industrial engineers",
+   "Civil engineers",
+   "Mechanical engineers",
+   "Industrial production managers",
+   "Cost estimators",
+   "Architectural and engineering managers",
+   "Software quality assurance analysts and testers"
+  ]
+ },
+ {
+  "cip2": 15,
+  "name": "Engineering Technologies",
+  "jobs": [
+   "Software developers",
+   "Automotive service technicians and mechanics",
+   "Inspectors, testers, sorters, samplers, and weighers",
+   "Construction managers",
+   "Welders, cutters, solderers, and brazers",
+   "Heating, air conditioning, and refrigeration mechanics and installers",
+   "Industrial engineers",
+   "Industrial production managers"
+  ]
+ },
+ {
+  "cip2": 16,
+  "name": "Foreign Languages",
+  "jobs": [
+   "Secondary school teachers, except special and career/technical education",
+   "Postsecondary teachers, all other",
+   "Interpreters and translators",
+   "English language and literature teachers, postsecondary",
+   "Social scientists and related workers, all other",
+   "Foreign language and literature teachers, postsecondary"
+  ]
+ },
+ {
+  "cip2": 19,
+  "name": "Family & Consumer Sciences",
+  "jobs": [
+   "First-line supervisors of food preparation and serving workers",
+   "Childcare workers",
+   "First-line supervisors of retail sales workers",
+   "Market research analysts and marketing specialists",
+   "Cooks, institution and cafeteria",
+   "Secondary school teachers, except special and career/technical education",
+   "Preschool teachers, except special education",
+   "Social and human service assistants"
+  ]
+ },
+ {
+  "cip2": 22,
+  "name": "Legal Professions",
+  "jobs": [
+   "Paralegals and legal assistants",
+   "Lawyers",
+   "Legal secretaries and administrative assistants",
+   "Interpreters and translators",
+   "Title examiners, abstractors, and searchers",
+   "Legal support workers, all other",
+   "Law teachers, postsecondary",
+   "Court reporters and simultaneous captioners"
+  ]
+ },
+ {
+  "cip2": 23,
+  "name": "English Language & Literature",
+  "jobs": [
+   "Secondary school teachers, except special and career/technical education",
+   "Postsecondary teachers, all other",
+   "Writers and authors",
+   "Editors",
+   "English language and literature teachers, postsecondary",
+   "Technical writers",
+   "Proofreaders and copy markers"
+  ]
+ },
+ {
+  "cip2": 24,
+  "name": "Liberal Arts & Sciences",
+  "jobs": [
+   "Postsecondary teachers, all other"
+  ]
+ },
+ {
+  "cip2": 25,
+  "name": "Library Science",
+  "jobs": [
+   "Managers, all other",
+   "Librarians and media collections specialists",
+   "Library technicians",
+   "Archivists",
+   "Library science teachers, postsecondary"
+  ]
+ },
+ {
+  "cip2": 26,
+  "name": "Biological & Biomedical Sciences",
+  "jobs": [
+   "Secondary school teachers, except special and career/technical education",
+   "Medical and health services managers",
+   "Computer occupations, all other",
+   "Health specialties teachers, postsecondary",
+   "Data scientists",
+   "Occupational health and safety specialists",
+   "Medical scientists, except epidemiologists",
+   "Biological technicians"
+  ]
+ },
+ {
+  "cip2": 27,
+  "name": "Mathematics & Statistics",
+  "jobs": [
+   "Management analysts",
+   "Secondary school teachers, except special and career/technical education",
+   "Financial and investment analysts",
+   "Data scientists",
+   "Financial specialists, all other",
+   "Natural sciences managers",
+   "Financial risk specialists",
+   "Biological scientists, all other"
+  ]
+ },
+ {
+  "cip2": 29,
+  "name": "Military Technologies & Applied Sciences",
+  "jobs": [
+   "First-line supervisors of police and detectives",
+   "Detectives and criminal investigators",
+   "Engineering technologists and technicians, except drafters, all other",
+   "Cartographers and photogrammetrists",
+   "Aerospace engineering and operations technologists and technicians"
+  ]
+ },
+ {
+  "cip2": 30,
+  "name": "Multi/Interdisciplinary Studies",
+  "jobs": [
+   "Accountants and auditors",
+   "Software developers",
+   "Managers, all other",
+   "Management analysts",
+   "Market research analysts and marketing specialists",
+   "Farmers, ranchers, and other agricultural managers",
+   "Financial managers",
+   "Animal caretakers"
+  ]
+ },
+ {
+  "cip2": 31,
+  "name": "Parks, Recreation, Fitness",
+  "jobs": [
+   "General and operations managers",
+   "Landscaping and groundskeeping workers",
+   "Exercise trainers and group fitness instructors",
+   "Recreation workers",
+   "Coaches and scouts",
+   "First-line supervisors of landscaping, lawn service, and groundskeeping workers",
+   "First-line supervisors of entertainment and recreation workers, except gambling services",
+   "Facilities managers"
+  ]
+ },
+ {
+  "cip2": 38,
+  "name": "Philosophy & Religious Studies",
+  "jobs": [
+   "Natural sciences managers",
+   "Mathematical science teachers, postsecondary",
+   "Philosophy and religion teachers, postsecondary",
+   "Area, ethnic, and cultural studies teachers, postsecondary",
+   "Mathematicians"
+  ]
+ },
+ {
+  "cip2": 39,
+  "name": "Theology & Religious Vocations",
+  "jobs": [
+   "Managers, all other",
+   "Clergy",
+   "Directors, religious activities and education",
+   "Community and social service specialists, all other",
+   "Religious workers, all other",
+   "Financial specialists, all other",
+   "Counselors, all other",
+   "Music directors and composers"
+  ]
+ },
+ {
+  "cip2": 40,
+  "name": "Physical Sciences",
+  "jobs": [
+   "Secondary school teachers, except special and career/technical education",
+   "Computer occupations, all other",
+   "Data scientists",
+   "Architectural and engineering managers",
+   "Postsecondary teachers, all other",
+   "Life, physical, and social science technicians, all other",
+   "Environmental scientists and specialists, including health",
+   "Natural sciences managers"
+  ]
+ },
+ {
+  "cip2": 41,
+  "name": "Science Technologies/Technicians",
+  "jobs": [
+   "Chemical equipment operators and tenders",
+   "Life, physical, and social science technicians, all other",
+   "Biological technicians",
+   "Chemical technicians",
+   "Environmental science and protection technicians, including health",
+   "Chemical plant and system operators",
+   "Geological technicians, except hydrologic technicians",
+   "Nuclear technicians"
+  ]
+ },
+ {
+  "cip2": 42,
+  "name": "Psychology",
+  "jobs": [
+   "Managers, all other",
+   "Management analysts",
+   "Human resources specialists",
+   "Training and development specialists",
+   "Coaches and scouts",
+   "Child, family, and school social workers",
+   "Educational, guidance, and career counselors and advisors",
+   "Health specialties teachers, postsecondary"
+  ]
+ },
+ {
+  "cip2": 43,
+  "name": "Homeland Security & Law Enforcement",
+  "jobs": [
+   "Security guards",
+   "Accountants and auditors",
+   "Managers, all other",
+   "Police and sheriff's patrol officers",
+   "Child, family, and school social workers",
+   "Compliance officers",
+   "Computer occupations, all other",
+   "Correctional officers and jailers"
+  ]
+ },
+ {
+  "cip2": 44,
+  "name": "Public Administration & Social Service",
+  "jobs": [
+   "General and operations managers",
+   "Managers, all other",
+   "Medical and health services managers",
+   "Social and human service assistants",
+   "Construction managers",
+   "Child, family, and school social workers",
+   "Health specialties teachers, postsecondary",
+   "Chief executives"
+  ]
+ },
+ {
+  "cip2": 45,
+  "name": "Social Sciences",
+  "jobs": [
+   "Managers, all other",
+   "Elementary school teachers, except special education",
+   "Market research analysts and marketing specialists",
+   "Secondary school teachers, except special and career/technical education",
+   "Middle school teachers, except special and career/technical education",
+   "Data scientists",
+   "Life, physical, and social science technicians, all other",
+   "Medical scientists, except epidemiologists"
+  ]
+ },
+ {
+  "cip2": 46,
+  "name": "Construction Trades",
+  "jobs": [
+   "Maintenance and repair workers, general",
+   "Electricians",
+   "First-line supervisors of construction trades and extraction workers",
+   "Carpenters",
+   "First-line supervisors of mechanics, installers, and repairers",
+   "Plumbers, pipefitters, and steamfitters",
+   "First-line supervisors of housekeeping and janitorial workers",
+   "Painters, construction and maintenance"
+  ]
+ },
+ {
+  "cip2": 47,
+  "name": "Mechanic & Repair Technologies",
+  "jobs": [
+   "Automotive service technicians and mechanics",
+   "First-line supervisors of mechanics, installers, and repairers",
+   "Industrial machinery mechanics",
+   "Heating, air conditioning, and refrigeration mechanics and installers",
+   "Bus and truck mechanics and diesel engine specialists",
+   "Installation, maintenance, and repair workers, all other",
+   "Mobile heavy equipment mechanics, except engines",
+   "Coating, painting, and spraying machine setters, operators, and tenders"
+  ]
+ },
+ {
+  "cip2": 48,
+  "name": "Precision Production",
+  "jobs": [
+   "Welders, cutters, solderers, and brazers",
+   "Machinists",
+   "Cutting, punching, and press machine setters, operators, and tenders, metal and plastic",
+   "Computer numerically controlled tool operators",
+   "Multiple machine tool setters, operators, and tenders, metal and plastic",
+   "Sheet metal workers",
+   "Cabinetmakers and bench carpenters",
+   "Extruding and drawing machine setters, operators, and tenders, metal and plastic"
+  ]
+ },
+ {
+  "cip2": 49,
+  "name": "Transportation & Materials Moving",
+  "jobs": [
+   "Heavy and tractor-trailer truck drivers",
+   "Light truck drivers",
+   "Industrial truck and tractor operators",
+   "Bus drivers, school",
+   "Operating engineers and other construction equipment operators",
+   "Shuttle drivers and chauffeurs",
+   "Bus drivers, transit and intercity",
+   "Flight attendants"
+  ]
+ },
+ {
+  "cip2": 50,
+  "name": "Visual & Performing Arts",
+  "jobs": [
+   "Managers, all other",
+   "Secondary school teachers, except special and career/technical education",
+   "Graphic designers",
+   "Musicians and singers",
+   "Postsecondary teachers, all other",
+   "Writers and authors",
+   "Producers and directors",
+   "Photographers"
+  ]
+ },
+ {
+  "cip2": 51,
+  "name": "Health Professions",
+  "jobs": [
+   "Nursing assistants",
+   "Registered nurses",
+   "First-line supervisors of office and administrative support workers",
+   "Medical assistants",
+   "Managers, all other",
+   "Medical secretaries and administrative assistants",
+   "Exercise trainers and group fitness instructors",
+   "Medical and health services managers"
+  ]
+ },
+ {
+  "cip2": 52,
+  "name": "Business, Management, Marketing",
+  "jobs": [
+   "Customer service representatives",
+   "General and operations managers",
+   "Office clerks, general",
+   "Secretaries and administrative assistants, except legal, medical, and executive",
+   "Bookkeeping, accounting, and auditing clerks",
+   "First-line supervisors of office and administrative support workers",
+   "Receptionists and information clerks",
+   "First-line supervisors of retail sales workers"
+  ]
+ },
+ {
+  "cip2": 54,
+  "name": "History",
+  "jobs": [
+   "Managers, all other",
+   "Secondary school teachers, except special and career/technical education",
+   "Natural sciences managers",
+   "Museum technicians and conservators",
+   "Curators",
+   "History teachers, postsecondary",
+   "Archivists",
+   "Historians"
+  ]
+ }
+]
