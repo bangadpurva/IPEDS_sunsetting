@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 
 type Program = { cip2: number; cip2_name: string; awlevel_name: string; bls_occupational_growth: number | null; bls_annual_openings_mapped: number | null };
 const programs: Program[] = JSON.parse(readFileSync(new URL('../public/data/programs.json', import.meta.url), 'utf8')).programs;
+const institutions = JSON.parse(readFileSync(new URL('../public/data/dimensions.json', import.meta.url), 'utf8')).institutions as Array<{ unitid: number; cip2: number | string; awlevel_name: string }>;
 const occupations = JSON.parse(readFileSync(new URL('../public/data/occupations.json', import.meta.url), 'utf8')).by_cip2 as Record<string, Array<{ title: string; median_wage: number | null; growth: number | null }>>;
 const pct = (v: number | null) => (v == null ? 'Not available' : `${v > 0 ? '+' : ''}${v.toFixed(1)}%`);
 const usd = (v: number | null) => (v == null ? 'Not available' : new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(v));
@@ -257,6 +258,20 @@ test('graduate earnings from College Scorecard appear when outcome data is prese
   await page.getByRole('button', { name: 'Why this field?' }).first().click();
   const earnings = page.locator('dt', { hasText: 'Graduates’ earnings, 1 year after' }).first().locator('xpath=following-sibling::dd');
   await expect(earnings).toContainText('$61,234');
+});
+
+test('a school with several programs in a field shows the range of graduate earnings', async ({ page }) => {
+  const bySchool: Record<string, Array<{ credential: string; median_earnings_1yr: number; median_debt: number }>> = {};
+  for (const i of institutions) {
+    bySchool[`${i.unitid}|${Number(i.cip2)}`] = [
+      { credential: i.awlevel_name, median_earnings_1yr: 41000, median_debt: 12000 },
+      { credential: i.awlevel_name, median_earnings_1yr: 52000, median_debt: 18000 },
+    ];
+  }
+  await page.route('**/data/outcomes.json', route => route.fulfill({ json: { by_field: { x: { median_earnings_1yr: 1, median_debt: 1, programs_reporting: 1 } }, by_school: bySchool } }));
+  await startExploring(page, 'health');
+  await page.getByRole('tab', { name: /College programs/ }).click();
+  await expect(page.locator('.college-table > article').first()).toContainText('graduates earn $41,000 to $52,000 across 2 programs a year after');
 });
 
 test('without outcome data the explorer still works and hides the earnings rows', async ({ page }) => {
