@@ -1,0 +1,35 @@
+name: Real outcomes data
+
+# Downloads College Scorecard field-of-study data and rebuilds site/public/data/outcomes.json
+# plus docs/OUTCOME_CHECK.md, then commits them to the branch that triggered the run.
+on:
+  push:
+    branches: ["claude/ai-matching"]
+    paths: ["app/build_outcomes.py", ".github/workflows/outcomes-data.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pandas
+      - name: Build outcomes from College Scorecard
+        env:
+          FOS_URL: ${{ vars.FOS_URL }}
+        run: |
+          if [ -n "$FOS_URL" ]; then python app/build_outcomes.py --url "$FOS_URL"; else python app/build_outcomes.py --download; fi
+      - name: Commit the rebuilt data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/public/data/outcomes.json web/data/outcomes.json docs/OUTCOME_CHECK.md
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Rebuild real outcomes data from College Scorecard"
+          git push

@@ -232,3 +232,19 @@ test('program and job direction uses the annualized comparison', async ({ page }
   await expect(direction).toContainText(/In step|growing faster than jobs|growing slower than jobs|Not enough data/);
   await expect(direction).not.toContainText(/Misaligned|Strong|Moderate|Weak/);
 });
+
+test('AI matching puts the fields the AI picks first and explains why', async ({ page }) => {
+  await page.route('**/api/match', route => route.fulfill({ json: { mode: 'ai', fields: [{ cip2: 47, reason: 'You enjoy fixing engines and machines.' }, { cip2: 51, reason: 'You want to help people stay healthy.' }] } }));
+  await startExploring(page, 'I like fixing cars and helping people');
+  await expect(page.locator('.field-row .path-name b').first()).toHaveText('Mechanic & Repair Technologies');
+  await expect(page.getByText('Matched by meaning with AI', { exact: false })).toBeVisible();
+  await page.getByRole('button', { name: 'Why this field?' }).first().click();
+  await expect(page.getByText('AI match: You enjoy fixing engines and machines.')).toBeVisible();
+});
+
+test('if AI matching fails, keyword matching still works', async ({ page }) => {
+  await page.route('**/api/match', route => route.fulfill({ status: 500, body: 'error' }));
+  await startExploring(page, 'nursing');
+  await page.waitForTimeout(1200);
+  await expect(page.locator('.field-row .path-name b').first()).toHaveText('Health Professions');
+});
